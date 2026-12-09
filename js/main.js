@@ -10,12 +10,19 @@
   const LANG_KEY = "manzil_lang_v1";
   const THEME_KEY = "manzil_theme_v4";
 
-  let currentLang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "vi";
+  function safeGetStorage(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  function safeSetStorage(key, val) {
+    try { localStorage.setItem(key, val); } catch {}
+  }
+
+  let currentLang = safeGetStorage(LANG_KEY) === "en" ? "en" : "vi";
   let activeProjectFilter = "all";
   let openProjectId = null;
 
-  const isTouchDevice = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isTouchDevice = typeof window.matchMedia === "function" && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  const prefersReducedMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* -------------------- Toast -------------------- */
   let toastTimer = null;
@@ -50,7 +57,7 @@
   function setTheme(theme) {
     const next = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem(THEME_KEY, next);
+    safeSetStorage(THEME_KEY, next);
     syncThemeIcons(next);
   }
 
@@ -263,7 +270,7 @@
   /* -------------------- Language Switch -------------------- */
   function applyLanguage(lang) {
     currentLang = lang === "en" ? "en" : "vi";
-    localStorage.setItem(LANG_KEY, currentLang);
+    safeSetStorage(LANG_KEY, currentLang);
 
     const t = window.PORTFOLIO_DATA.i18n[currentLang];
     document.documentElement.lang = currentLang;
@@ -311,7 +318,7 @@
       ticking = true;
       requestAnimationFrame(() => {
         ticking = false;
-        const y = window.scrollY;
+        const y = window.scrollY || window.pageYOffset || 0;
         const total = document.documentElement.scrollHeight - window.innerHeight;
         if (progress && total > 0) {
           progress.style.width = `${Math.min(100, (y / total) * 100)}%`;
@@ -382,8 +389,12 @@
       toolDropBtn.setAttribute("aria-expanded", String(next));
     });
 
+    const navbarEl = document.getElementById("navbar");
     document.addEventListener("click", (e) => {
       if (toolDrop && !toolDrop.contains(e.target)) closeDropdown();
+      if (nav?.classList.contains("open") && navbarEl && !navbarEl.contains(e.target)) {
+        closeDrawer();
+      }
     });
 
     const closeDrawer = () => {

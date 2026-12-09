@@ -10,6 +10,13 @@
   const LANG_KEY = "manzil_lang_v1";
   const THEME_KEY = "manzil_theme_v4";
 
+  function safeGetStorage(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  function safeSetStorage(key, val) {
+    try { localStorage.setItem(key, val); } catch {}
+  }
+
   const PROMPTS = window.MAXLLM_PROMPTS || [];
   const PROMPT_CATS = window.MAXLLM_PROMPT_CATEGORIES || [];
   const FREE_LLMS = window.MAXLLM_FREE_LLMS || [];
@@ -690,7 +697,7 @@
   }
 
   const state = {
-    lang: localStorage.getItem(LANG_KEY) === "en" ? "en" : "vi",
+    lang: safeGetStorage(LANG_KEY) === "en" ? "en" : "vi",
     tab: "prompts",
     subFilter: "all",
     modality: "all",
@@ -760,7 +767,7 @@
   function setTheme(theme) {
     const next = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem(THEME_KEY, next);
+    safeSetStorage(THEME_KEY, next);
     syncThemeIcons(next);
   }
 
@@ -1067,7 +1074,7 @@
 
   function applyLanguage(lang) {
     state.lang = lang === "en" ? "en" : "vi";
-    localStorage.setItem(LANG_KEY, state.lang);
+    safeSetStorage(LANG_KEY, state.lang);
     const ui = getUi();
 
     document.documentElement.lang = state.lang;
@@ -1130,8 +1137,13 @@
 
     const progress = document.getElementById("scrollProgress");
     const navbar = document.getElementById("navbar");
+    document.addEventListener("click", (e) => {
+      if (nav?.classList.contains("open") && navbar && !navbar.contains(e.target)) {
+        closeDrawer();
+      }
+    });
     window.addEventListener("scroll", () => {
-      const y = window.scrollY;
+      const y = window.scrollY || window.pageYOffset || 0;
       const total = document.documentElement.scrollHeight - window.innerHeight;
       if (progress && total > 0) progress.style.width = `${Math.min(100, (y / total) * 100)}%`;
       navbar?.classList.toggle("scrolled", y > 24);

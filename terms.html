@@ -6,15 +6,19 @@
   <title>Điều khoản sử dụng (Terms of Use) — Nguyễn Đức Mạnh</title>
   <meta name="description" content="Điều khoản sử dụng website, bài viết blog và công cụ MaxLLM tại manzilnguyen.github.io." />
   <meta name="theme-color" content="#f4f3ef" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="format-detection" content="telephone=no" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209-9" />
   <script>
     (function () {
-      var t = localStorage.getItem("manzil_theme_v4");
-      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      try {
+        var t = localStorage.getItem("manzil_theme_v4");
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
     })();
   </script>
   <style>
@@ -33,6 +37,9 @@
       font-size: 0.78rem;
       color: var(--ink-muted);
       margin: 10px 0 28px;
+    }
+    @media (max-width: 480px) {
+      .nav-controls .btn-sm { padding: 6px 12px; font-size: 0.78rem; min-height: 34px; }
     }
   </style>
 </head>
