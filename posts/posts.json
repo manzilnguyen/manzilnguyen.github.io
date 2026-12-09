@@ -1,68 +1,134 @@
 [
   {
-    "slug": "smart-guardian-ai-camera",
-    "date": "2026-11-18",
-    "readTime": 5,
+    "slug": "llm-transformer-attention-architecture",
+    "date": "2026-12-08",
+    "readTime": 7,
     "category": {
-      "vi": "AI & Computer Vision",
-      "en": "AI & Computer Vision"
+      "vi": "Kiến thức LLM",
+      "en": "LLM Architecture"
     },
-    "tags": ["AI", "Computer Vision", "YOLOv8", "OpenVINO"],
+    "tags": ["LLM", "Transformer", "AI", "Machine Learning"],
     "title": {
-      "vi": "Giảm báo động giả cho Camera AI bằng YOLOv8, OpenVINO và Cloud AI",
-      "en": "Cutting False Alarms in AI Cameras with YOLOv8, OpenVINO, and Cloud AI"
+      "vi": "Cơ chế hoạt động của LLM từ A đến Z: Tokenization, Self-Attention, KV Cache và RLHF",
+      "en": "How LLMs Work Under the Hood: Tokenization, Self-Attention, KV Cache & RLHF"
     },
     "excerpt": {
-      "vi": "Cách tôi xử lý bài toán báo nhầm trên Guardian Security AI: chạy YOLOv8 + OpenVINO tại máy để bắt nhanh, rồi gửi ảnh lên Cloud AI kiểm tra lại trước khi báo Telegram.",
-      "en": "How I cut false positives in Guardian Security AI by combining fast local YOLOv8 + OpenVINO detection with Cloud AI context verification."
+      "vi": "Giải thích rõ cách một mô hình ngôn ngữ lớn biến chữ thành token, tính Self-Attention, tiết kiệm bộ nhớ bằng KV Cache và học cách làm theo chỉ dẫn qua SFT/RLHF.",
+      "en": "A practical deep dive into how large language models convert text into tokens, compute Self-Attention, accelerate decoding with KV Cache, and align via SFT/RLHF."
     },
     "files": {
-      "vi": "posts/smart-guardian-ai-camera-vi.md",
-      "en": "posts/smart-guardian-ai-camera-en.md"
+      "vi": "posts/llm-transformer-attention-architecture-vi.md",
+      "en": "posts/llm-transformer-attention-architecture-en.md"
     }
   },
   {
-    "slug": "ai-edtech-psychology",
-    "date": "2026-11-26",
-    "readTime": 4,
+    "slug": "ai-safety-alignment-guardrails",
+    "date": "2026-12-06",
+    "readTime": 6,
     "category": {
-      "vi": "AI cho Giáo dục & Tâm lý",
-      "en": "AI for Education & Psychology"
+      "vi": "An toàn AI",
+      "en": "AI Safety"
     },
-    "tags": ["AI", "EdTech", "Psychology", "NLP"],
+    "tags": ["AI Safety", "Alignment", "AI Ethics", "LLM"],
     "title": {
-      "vi": "Kinh nghiệm làm AI cho Giáo dục (AI MaxEdu) và Tâm lý học",
-      "en": "Practical Lessons from Building AI MaxEdu and AI for Psychology"
+      "vi": "An toàn AI (AI Safety) & Alignment: Ảo giác, Reward Hacking và Phòng thủ nhiều lớp",
+      "en": "AI Safety & Alignment: Hallucinations, Reward Hacking & Defense-in-Depth"
     },
     "excerpt": {
-      "vi": "Khi làm AI cho việc học và hỗ trợ tâm lý, phần khó nhất không phải gọi API mô hình mà là thiết kế cách trả lời có ích và giữ kín dữ liệu cho người dùng.",
-      "en": "Why calling an LLM API is the easy part — and what actually matters when designing helpful AI for students and mental wellness."
+      "vi": "Vì sao mô hình càng lớn không tự động an toàn hơn? Phân tích cơ chế ảo giác, xu hướng nịnh người dùng (sycophancy), rủi ro AI Agent và 4 lớp rào chắn kỹ thuật.",
+      "en": "Why bigger models aren't automatically safer: examining hallucinations, sycophancy, agentic risks, and a four-layer engineering guardrail architecture."
     },
     "files": {
-      "vi": "posts/ai-edtech-psychology-vi.md",
-      "en": "posts/ai-edtech-psychology-en.md"
+      "vi": "posts/ai-safety-alignment-guardrails-vi.md",
+      "en": "posts/ai-safety-alignment-guardrails-en.md"
     }
   },
   {
-    "slug": "security-mindset-software-gamedev",
-    "date": "2026-12-03",
-    "readTime": 4,
+    "slug": "owasp-llm-security-defense",
+    "date": "2026-12-04",
+    "readTime": 7,
     "category": {
-      "vi": "Phần mềm · Bảo mật · Game",
-      "en": "Software · Security · Game"
+      "vi": "Bảo mật AI",
+      "en": "LLM Security"
     },
-    "tags": ["Security", "Software", "Game Dev", "SEO"],
+    "tags": ["Security", "OWASP", "LLM", "AppSec"],
     "title": {
-      "vi": "Học An toàn thông tin và làm Game giúp viết Phần mềm tốt hơn thế nào",
-      "en": "How Information Security and Game Dev Make You Better at Software"
+      "vi": "Bảo mật ứng dụng LLM theo OWASP Top 10: Prompt Injection, rò rỉ dữ liệu & Excessive Agency",
+      "en": "Securing LLM Applications with OWASP Top 10: Prompt Injection, Data Leaks & Excessive Agency"
     },
     "excerpt": {
-      "vi": "Ghi chép thực tế về những thói quen hay rút ra khi làm song song phần mềm, bảo mật, công cụ SEO và game.",
-      "en": "Practical habits carried over from working across software engineering, security, SEO automation, and game loops."
+      "vi": "Hướng dẫn thực chiến phòng thủ cho ứng dụng tích hợp LLM: ngăn chặn Direct & Indirect Prompt Injection, chống XSS từ output AI, phân quyền RAG và khóa chặt quyền gọi tool.",
+      "en": "Defensive guide for production LLM apps: mitigating Direct & Indirect Prompt Injection, preventing XSS from model outputs, enforcing RAG ACLs, and bounding tool permissions."
     },
     "files": {
-      "vi": "posts/security-mindset-software-gamedev-vi.md",
-      "en": "posts/security-mindset-software-gamedev-en.md"
+      "vi": "posts/owasp-llm-security-defense-vi.md",
+      "en": "posts/owasp-llm-security-defense-en.md"
+    }
+  },
+  {
+    "slug": "machine-learning-generalization-data-leakage",
+    "date": "2026-12-02",
+    "readTime": 6,
+    "category": {
+      "vi": "Học máy",
+      "en": "Machine Learning"
+    },
+    "tags": ["Machine Learning", "Data Leakage", "Evaluation", "AI"],
+    "title": {
+      "vi": "Học máy (Machine Learning) chuyên sâu: Bias–Variance, Data Leakage và chọn đúng thước đo",
+      "en": "Machine Learning Deep Dive: Bias–Variance, Data Leakage & Choosing the Right Metrics"
+    },
+    "excerpt": {
+      "vi": "Vì sao mô hình đạt 98% khi test nhưng chạy thực tế lại trượt? Cách tránh bẫy rò rỉ dữ liệu bằng Pipeline, đánh giá tập lệch bằng Precision/Recall/mAP và xử lý Data Drift.",
+      "en": "Why 98% test accuracy often fails in production: avoiding data leakage with scikit-learn Pipelines, evaluating imbalanced datasets properly, and monitoring Data Drift."
+    },
+    "files": {
+      "vi": "posts/machine-learning-generalization-data-leakage-vi.md",
+      "en": "posts/machine-learning-generalization-data-leakage-en.md"
+    }
+  },
+  {
+    "slug": "rag-quantization-local-llm-engineering",
+    "date": "2026-11-29",
+    "readTime": 6,
+    "category": {
+      "vi": "Kỹ thuật LLM",
+      "en": "RAG & Local AI"
+    },
+    "tags": ["RAG", "Quantization", "LLM", "OpenVINO"],
+    "title": {
+      "vi": "Kiến trúc RAG, Quantization (GGUF) và tối ưu chạy LLM cục bộ trên máy cá nhân",
+      "en": "Production RAG, GGUF Quantization & Optimizing Local LLMs on Consumer Hardware"
+    },
+    "excerpt": {
+      "vi": "Từ Hybrid Search (BM25 + Vector), Reranking để giảm ảo giác cho đến toán học nén trọng số FP16/Q8/Q4_K_M và tối ưu inference bằng OpenVINO trên phần cứng phổ thông.",
+      "en": "Combining Hybrid Search (BM25 + Vector) and Cross-Encoder Reranking with FP16/Q8/Q4_K_M weight quantization and OpenVINO acceleration on everyday machines."
+    },
+    "files": {
+      "vi": "posts/rag-quantization-local-llm-engineering-vi.md",
+      "en": "posts/rag-quantization-local-llm-engineering-en.md"
+    }
+  },
+  {
+    "slug": "ai-ethics-privacy-governance",
+    "date": "2026-11-25",
+    "readTime": 6,
+    "category": {
+      "vi": "Đạo đức & Riêng tư AI",
+      "en": "AI Ethics & Privacy"
+    },
+    "tags": ["AI Ethics", "Privacy", "Security", "AI Safety"],
+    "title": {
+      "vi": "Đạo đức AI, thiên lệch dữ liệu và Thiết kế tôn trọng Quyền riêng tư (Privacy-by-Design)",
+      "en": "AI Ethics, Algorithmic Bias & Privacy-by-Design in Real-World Software"
+    },
+    "excerpt": {
+      "vi": "Đưa đạo đức AI vào quyết định kỹ thuật cụ thể: phát hiện thiên lệch dữ liệu, lọc thông tin định danh (PII), ưu tiên xử lý cục bộ và checklist kiểm tra trước khi phát hành.",
+      "en": "Turning AI ethics into engineering practice: auditing algorithmic bias, redacting PII, preferring local inference, ensuring transparency, and running a pre-release checklist."
+    },
+    "files": {
+      "vi": "posts/ai-ethics-privacy-governance-vi.md",
+      "en": "posts/ai-ethics-privacy-governance-en.md"
     }
   }
 ]

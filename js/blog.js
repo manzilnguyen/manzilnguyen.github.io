@@ -8,78 +8,151 @@
 
 (function () {
   const DRAFTS_KEY = "manzil_blog_drafts_v1";
+  const BLOG_CACHE_VERSION = "20261209-4";
+
+  function withCacheBust(url) {
+    if (!url || /^https?:\/\//i.test(url)) return url;
+    const sep = url.includes("?") ? "&" : "?";
+    return `${url}${sep}v=${BLOG_CACHE_VERSION}`;
+  }
 
   const FALLBACK_POSTS = [
     {
-      slug: "smart-guardian-ai-camera",
-      date: "2026-11-18",
+      slug: "llm-transformer-attention-architecture",
+      date: "2026-12-08",
+      readTime: 7,
+      category: { vi: "Kiến thức LLM", en: "LLM Architecture" },
+      tags: ["LLM", "Transformer", "AI", "Machine Learning"],
+      title: {
+        vi: "Cơ chế hoạt động của LLM từ A đến Z: Tokenization, Self-Attention, KV Cache và RLHF",
+        en: "How LLMs Work Under the Hood: Tokenization, Self-Attention, KV Cache & RLHF"
+      },
+      excerpt: {
+        vi: "Giải thích rõ cách một mô hình ngôn ngữ lớn biến chữ thành token, tính Self-Attention, tiết kiệm bộ nhớ bằng KV Cache và học cách làm theo chỉ dẫn qua SFT/RLHF.",
+        en: "A practical deep dive into how large language models convert text into tokens, compute Self-Attention, accelerate decoding with KV Cache, and align via SFT/RLHF."
+      },
+      files: {
+        vi: "posts/llm-transformer-attention-architecture-vi.md",
+        en: "posts/llm-transformer-attention-architecture-en.md"
+      },
+      fallbackMd: {
+        vi: "## LLM không \"đọc chữ\" như con người\n\nMọi prompt đều được tách thành **token IDs**, chiếu qua **Embeddings + RoPE**, xử lý bằng **Self-Attention + KV Cache** và chọn token tiếp theo dựa trên phân phối xác suất.",
+        en: "## LLMs Don't Read Text Like Humans Do\n\nEvery prompt is split into **token IDs**, mapped through **Embeddings + RoPE**, processed via **Self-Attention + KV Cache**, and sampled from a next-token probability distribution."
+      }
+    },
+    {
+      slug: "ai-safety-alignment-guardrails",
+      date: "2026-12-06",
       readTime: 6,
-      theme: "cyan",
-      category: { vi: "AI & Computer Vision", en: "AI & Computer Vision" },
-      tags: ["AI", "Computer Vision", "YOLOv8", "OpenVINO"],
+      category: { vi: "An toàn AI", en: "AI Safety" },
+      tags: ["AI Safety", "Alignment", "AI Ethics", "LLM"],
       title: {
-        vi: "Xây dựng AI Camera giảm báo động giả: Kết hợp YOLOv8, OpenVINO và Cloud GenAI",
-        en: "Building Low-False-Alarm AI Cameras: Combining YOLOv8, OpenVINO, and Cloud GenAI"
+        vi: "An toàn AI (AI Safety) & Alignment: Ảo giác, Reward Hacking và Phòng thủ nhiều lớp",
+        en: "AI Safety & Alignment: Hallucinations, Reward Hacking & Defense-in-Depth"
       },
       excerpt: {
-        vi: "Cách mình thiết kế kiến trúc xác minh hai lớp cho Guardian Security AI để nhận diện thời gian thực trên phần cứng phổ thông mà vẫn hạn chế tối đa cảnh báo nhầm.",
-        en: "How I architected a two-stage verification pipeline in Guardian Security AI for real-time edge inference while dramatically minimizing false alerts."
+        vi: "Vì sao mô hình càng lớn không tự động an toàn hơn? Phân tích cơ chế ảo giác, xu hướng nịnh người dùng (sycophancy), rủi ro AI Agent và 4 lớp rào chắn kỹ thuật.",
+        en: "Why bigger models aren't automatically safer: examining hallucinations, sycophancy, agentic risks, and a four-layer engineering guardrail architecture."
       },
       files: {
-        vi: "posts/smart-guardian-ai-camera-vi.md",
-        en: "posts/smart-guardian-ai-camera-en.md"
+        vi: "posts/ai-safety-alignment-guardrails-vi.md",
+        en: "posts/ai-safety-alignment-guardrails-en.md"
       },
       fallbackMd: {
-        vi: "## Bài toán thực tế của Camera AI\n\nCác mô hình phát hiện vật thể thời gian thực như **YOLOv8** chạy rất nhanh, nhưng ngoài đời thực dễ phát sinh **báo động giả**.\n\n## Kiến trúc hai lớp trong Guardian Security AI\n\n1. **Lớp biên (Edge):** Dùng YOLOv8 + Pose Estimation tối ưu bằng **OpenVINO**.\n2. **Lớp xác minh (Cloud GenAI):** Gửi snapshot để kiểm chứng ngữ cảnh trước khi gửi cảnh báo Telegram.",
-        en: "## The Real-World Challenge of AI Cameras\n\nFast detectors like **YOLOv8** need contextual verification to stay trustworthy in uncontrolled environments.\n\n## Two-Stage Architecture\n\n1. **Edge Layer:** YOLOv8 + Pose Estimation via **OpenVINO**.\n2. **Cloud Verification:** Multimodal GenAI double-checks snapshots before dispatching Telegram alerts."
+        vi: "## Phòng thủ nhiều lớp cho hệ thống AI\n\nNăng lực mô hình và độ an toàn là hai trục khác nhau. Cần kết hợp kiểm soát đầu vào, grounding dữ liệu, kiểm chứng đầu ra và giới hạn hành động.",
+        en: "## Defense-in-Depth for AI Systems\n\nModel capability and alignment are separate axes. Combine input filtering, grounded retrieval, output verification, and strict action boundaries."
       }
     },
     {
-      slug: "ai-edtech-psychology",
-      date: "2026-11-26",
-      readTime: 5,
-      theme: "violet",
-      category: { vi: "EdTech & Tâm lý học AI", en: "EdTech & Psychology AI" },
-      tags: ["AI", "EdTech", "Psychology", "NLP"],
+      slug: "owasp-llm-security-defense",
+      date: "2026-12-04",
+      readTime: 7,
+      category: { vi: "Bảo mật AI", en: "LLM Security" },
+      tags: ["Security", "OWASP", "LLM", "AppSec"],
       title: {
-        vi: "Khi AI chạm tới Giáo dục & Tâm lý học: Từ cá nhân hóa học tập đến công nghệ thấu cảm",
-        en: "When AI Meets Education & Psychology: From Adaptive Learning to Empathetic Systems"
+        vi: "Bảo mật ứng dụng LLM theo OWASP Top 10: Prompt Injection, rò rỉ dữ liệu & Excessive Agency",
+        en: "Securing LLM Applications with OWASP Top 10: Prompt Injection, Data Leaks & Excessive Agency"
       },
       excerpt: {
-        vi: "Những bài học kỹ thuật và đạo đức thiết kế khi phát triển AI MaxEdu và ứng dụng AI hỗ trợ phân tích tâm lý — nơi trải nghiệm con người quan trọng ngang thuật toán.",
-        en: "Engineering and design lessons from building AI MaxEdu and AI for psychology — where human empathy and privacy matter just as much as model accuracy."
+        vi: "Hướng dẫn thực chiến phòng thủ cho ứng dụng tích hợp LLM: ngăn chặn Direct & Indirect Prompt Injection, chống XSS từ output AI, phân quyền RAG và khóa chặt quyền gọi tool.",
+        en: "Defensive guide for production LLM apps: mitigating Direct & Indirect Prompt Injection, preventing XSS from model outputs, enforcing RAG ACLs, and bounding tool permissions."
       },
       files: {
-        vi: "posts/ai-edtech-psychology-vi.md",
-        en: "posts/ai-edtech-psychology-en.md"
+        vi: "posts/owasp-llm-security-defense-vi.md",
+        en: "posts/owasp-llm-security-defense-en.md"
       },
       fallbackMd: {
-        vi: "## Công nghệ phục vụ nhận thức & cảm xúc\n\nKhi phát triển **AI MaxEdu** và **AI cho Tâm lý học**, việc gọi mô hình chỉ là phần nhỏ; thiết kế luồng tương tác hữu ích và tôn trọng quyền riêng tư mới là thử thách cốt lõi.",
-        en: "## Engineering for Cognition & Emotion\n\nWhen building **AI MaxEdu** and **AI for Psychology**, calling a model API is trivial — designing helpful, privacy-respecting human workflows is the real craft."
+        vi: "## Bảo mật ứng dụng tích hợp LLM\n\nLuôn tách dữ liệu không tin cậy khỏi chỉ dẫn hệ thống, mã hóa đầu ra trước khi render HTML, áp dụng ACL trong Vector DB và nguyên tắc đặc quyền tối thiểu cho mọi tool.",
+        en: "## Securing LLM-Powered Software\n\nSeparate untrusted data from system instructions, sanitize outputs before rendering, enforce ACLs inside Vector DBs, and apply least privilege to every tool call."
       }
     },
     {
-      slug: "security-mindset-software-gamedev",
-      date: "2026-12-03",
-      readTime: 5,
-      theme: "emerald",
-      category: { vi: "Software · Security · Game", en: "Software · Security · Game" },
-      tags: ["Security", "Software", "Game Dev", "SEO"],
+      slug: "machine-learning-generalization-data-leakage",
+      date: "2026-12-02",
+      readTime: 6,
+      category: { vi: "Học máy", en: "Machine Learning" },
+      tags: ["Machine Learning", "Data Leakage", "Evaluation", "AI"],
       title: {
-        vi: "Tư duy đa lĩnh vực: Vì sao An toàn thông tin giúp viết Phần mềm và Game tốt hơn",
-        en: "The Multi-Disciplinary Edge: How Security Thinking Elevates Software and Game Engineering"
+        vi: "Học máy (Machine Learning) chuyên sâu: Bias–Variance, Data Leakage và chọn đúng thước đo",
+        en: "Machine Learning Deep Dive: Bias–Variance, Data Leakage & Choosing the Right Metrics"
       },
       excerpt: {
-        vi: "Góc nhìn thực tế về cách kết hợp nền tảng An toàn thông tin, kỹ thuật phần mềm và phát triển game tạo nên những hệ thống bền vững, tối ưu và khó bị phá vỡ.",
-        en: "Practical reflections on how blending Information Security, Software Engineering, and Game Development leads to more resilient, optimized systems."
+        vi: "Vì sao mô hình đạt 98% khi test nhưng chạy thực tế lại trượt? Cách tránh bẫy rò rỉ dữ liệu bằng Pipeline, đánh giá tập lệch bằng Precision/Recall/mAP và xử lý Data Drift.",
+        en: "Why 98% test accuracy often fails in production: avoiding data leakage with scikit-learn Pipelines, evaluating imbalanced datasets properly, and monitoring Data Drift."
       },
       files: {
-        vi: "posts/security-mindset-software-gamedev-vi.md",
-        en: "posts/security-mindset-software-gamedev-en.md"
+        vi: "posts/machine-learning-generalization-data-leakage-vi.md",
+        en: "posts/machine-learning-generalization-data-leakage-en.md"
       },
       fallbackMd: {
-        vi: "## Sức mạnh của tư duy giao thoa\n\nLàm song song Phần mềm, An toàn thông tin và Game giúp kết hợp kỷ luật phòng thủ với tư duy tối ưu hiệu năng từng mili-giây.",
-        en: "## Cross-Disciplinary Leverage\n\nWorking across Software, Security, and Game Development pairs defensive rigor with real-time performance discipline."
+        vi: "## Chất lượng dữ liệu quyết định độ tổng quát hóa\n\nLuôn tách tập Train/Validation/Test trước khi tiền xử lý, đóng gói bằng `Pipeline` và đo hiệu quả bằng Precision/Recall/F1/mAP thay vì chỉ nhìn Accuracy.",
+        en: "## Data Hygiene Drives Generalization\n\nAlways split Train/Validation/Test before preprocessing, wrap transforms inside a `Pipeline`, and evaluate with Precision/Recall/F1/mAP instead of raw Accuracy."
+      }
+    },
+    {
+      slug: "rag-quantization-local-llm-engineering",
+      date: "2026-11-29",
+      readTime: 6,
+      category: { vi: "Kỹ thuật LLM", en: "RAG & Local AI" },
+      tags: ["RAG", "Quantization", "LLM", "OpenVINO"],
+      title: {
+        vi: "Kiến trúc RAG, Quantization (GGUF) và tối ưu chạy LLM cục bộ trên máy cá nhân",
+        en: "Production RAG, GGUF Quantization & Optimizing Local LLMs on Consumer Hardware"
+      },
+      excerpt: {
+        vi: "Từ Hybrid Search (BM25 + Vector), Reranking để giảm ảo giác cho đến toán học nén trọng số FP16/Q8/Q4_K_M và tối ưu inference bằng OpenVINO trên phần cứng phổ thông.",
+        en: "Combining Hybrid Search (BM25 + Vector) and Cross-Encoder Reranking with FP16/Q8/Q4_K_M weight quantization and OpenVINO acceleration on everyday machines."
+      },
+      files: {
+        vi: "posts/rag-quantization-local-llm-engineering-vi.md",
+        en: "posts/rag-quantization-local-llm-engineering-en.md"
+      },
+      fallbackMd: {
+        vi: "## RAG thực chiến và nén mô hình cục bộ\n\nKết hợp tìm kiếm lai BM25 + Vector, Cross-Encoder Reranking và lượng tử hóa GGUF Q4_K_M giúp chạy AI chính xác, riêng tư và mượt mà trên phần cứng phổ thông.",
+        en: "## Practical RAG & Local Quantization\n\nCombining BM25 + Vector Hybrid Search, Cross-Encoder Reranking, and GGUF Q4_K_M quantization enables private, accurate AI on standard hardware."
+      }
+    },
+    {
+      slug: "ai-ethics-privacy-governance",
+      date: "2026-11-25",
+      readTime: 6,
+      category: { vi: "Đạo đức & Riêng tư AI", en: "AI Ethics & Privacy" },
+      tags: ["AI Ethics", "Privacy", "Security", "AI Safety"],
+      title: {
+        vi: "Đạo đức AI, thiên lệch dữ liệu và Thiết kế tôn trọng Quyền riêng tư (Privacy-by-Design)",
+        en: "AI Ethics, Algorithmic Bias & Privacy-by-Design in Real-World Software"
+      },
+      excerpt: {
+        vi: "Đưa đạo đức AI vào quyết định kỹ thuật cụ thể: phát hiện thiên lệch dữ liệu, lọc thông tin định danh (PII), ưu tiên xử lý cục bộ và checklist kiểm tra trước khi phát hành.",
+        en: "Turning AI ethics into engineering practice: auditing algorithmic bias, redacting PII, preferring local inference, ensuring transparency, and running a pre-release checklist."
+      },
+      files: {
+        vi: "posts/ai-ethics-privacy-governance-vi.md",
+        en: "posts/ai-ethics-privacy-governance-en.md"
+      },
+      fallbackMd: {
+        vi: "## Đạo đức AI bắt đầu từ kiến trúc kỹ thuật\n\nKiểm tra thiên lệch trên từng nhóm dữ liệu, áp dụng Data Minimization, ẩn danh PII trước khi gọi cloud và luôn minh bạch phạm vi của hệ thống AI.",
+        en: "## AI Ethics Starts in Architecture\n\nAudit subgroup bias, enforce Data Minimization, redact PII before cloud calls, and stay transparent about AI system boundaries."
       }
     }
   ];
@@ -107,7 +180,7 @@
   async function loadManifest() {
     let remotePosts = [];
     try {
-      const res = await fetch("posts/posts.json", { cache: "no-store" });
+      const res = await fetch(withCacheBust("posts/posts.json"), { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       remotePosts = await res.json();
     } catch {
@@ -241,7 +314,7 @@
         return state.mdCache.get(cacheKey);
       }
       try {
-        const res = await fetch(filePath, { cache: "no-store" });
+        const res = await fetch(withCacheBust(filePath), { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const md = await res.text();
         state.mdCache.set(cacheKey, md);

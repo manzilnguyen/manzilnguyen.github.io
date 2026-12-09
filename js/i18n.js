@@ -234,9 +234,9 @@ window.PORTFOLIO_DATA = {
         ]
       },
       blog: {
-        badge: "Blog & Chia sẻ",
-        title: "Bài viết & kinh nghiệm",
-        subtitle: "Ghi chép thực tế trong quá trình mình làm AI, lập trình phần mềm, bảo mật và game.",
+        badge: "Blog chuyên sâu",
+        title: "Kiến thức AI, Học máy, LLM & Bảo mật",
+        subtitle: "Chuyên đề phân tích sâu về cơ chế hoạt động, an toàn, đạo đức, kiến trúc LLM và bảo mật hệ thống AI.",
         searchPlaceholder: "Tìm bài viết theo tiêu đề, chủ đề...",
         allTags: "Tất cả",
         readMore: "Đọc tiếp",
@@ -496,9 +496,9 @@ window.PORTFOLIO_DATA = {
         ]
       },
       blog: {
-        badge: "Blog & Notes",
-        title: "Articles & engineering notes",
-        subtitle: "Practical notes from building AI, software, security tools, and games.",
+        badge: "Technical Blog",
+        title: "AI, Machine Learning, LLM & Security",
+        subtitle: "Deep-dive articles on how AI/ML/LLMs work, AI safety, ethics, privacy, and securing AI systems.",
         searchPlaceholder: "Search articles by title, topic...",
         allTags: "All",
         readMore: "Read more",
