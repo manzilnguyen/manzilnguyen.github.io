@@ -1,0 +1,8 @@
+# Local-only Admin Blog Studio (never pushed to public GitHub Pages)
+editor.html
+
+# OS & Editor temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

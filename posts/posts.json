@@ -1,0 +1,71 @@
+[
+  {
+    "slug": "smart-guardian-ai-camera",
+    "date": "2026-11-18",
+    "readTime": 6,
+    "theme": "cyan",
+    "category": {
+      "vi": "AI & Computer Vision",
+      "en": "AI & Computer Vision"
+    },
+    "tags": ["AI", "Computer Vision", "YOLOv8", "OpenVINO"],
+    "title": {
+      "vi": "Xây dựng AI Camera giảm báo động giả: Kết hợp YOLOv8, OpenVINO và Cloud GenAI",
+      "en": "Building Low-False-Alarm AI Cameras: Combining YOLOv8, OpenVINO, and Cloud GenAI"
+    },
+    "excerpt": {
+      "vi": "Cách mình thiết kế kiến trúc xác minh hai lớp cho Guardian Security AI để nhận diện thời gian thực trên phần cứng phổ thông mà vẫn hạn chế tối đa cảnh báo nhầm.",
+      "en": "How I architected a two-stage verification pipeline in Guardian Security AI for real-time edge inference while dramatically minimizing false alerts."
+    },
+    "files": {
+      "vi": "posts/smart-guardian-ai-camera-vi.md",
+      "en": "posts/smart-guardian-ai-camera-en.md"
+    }
+  },
+  {
+    "slug": "ai-edtech-psychology",
+    "date": "2026-11-26",
+    "readTime": 5,
+    "theme": "violet",
+    "category": {
+      "vi": "EdTech & Tâm lý học AI",
+      "en": "EdTech & Psychology AI"
+    },
+    "tags": ["AI", "EdTech", "Psychology", "NLP"],
+    "title": {
+      "vi": "Khi AI chạm tới Giáo dục & Tâm lý học: Từ cá nhân hóa học tập đến công nghệ thấu cảm",
+      "en": "When AI Meets Education & Psychology: From Adaptive Learning to Empathetic Systems"
+    },
+    "excerpt": {
+      "vi": "Những bài học kỹ thuật và đạo đức thiết kế khi phát triển AI MaxEdu và ứng dụng AI hỗ trợ phân tích tâm lý — nơi trải nghiệm con người quan trọng ngang thuật toán.",
+      "en": "Engineering and design lessons from building AI MaxEdu and AI for psychology — where human empathy and privacy matter just as much as model accuracy."
+    },
+    "files": {
+      "vi": "posts/ai-edtech-psychology-vi.md",
+      "en": "posts/ai-edtech-psychology-en.md"
+    }
+  },
+  {
+    "slug": "security-mindset-software-gamedev",
+    "date": "2026-12-03",
+    "readTime": 5,
+    "theme": "emerald",
+    "category": {
+      "vi": "Software · Security · Game",
+      "en": "Software · Security · Game"
+    },
+    "tags": ["Security", "Software", "Game Dev", "SEO"],
+    "title": {
+      "vi": "Tư duy đa lĩnh vực: Vì sao An toàn thông tin giúp viết Phần mềm và Game tốt hơn",
+      "en": "The Multi-Disciplinary Edge: How Security Thinking Elevates Software and Game Engineering"
+    },
+    "excerpt": {
+      "vi": "Góc nhìn thực tế về cách kết hợp nền tảng An toàn thông tin, kỹ thuật phần mềm và phát triển game tạo nên những hệ thống bền vững, tối ưu và khó bị phá vỡ.",
+      "en": "Practical reflections on how blending Information Security, Software Engineering, and Game Development leads to more resilient, optimized systems."
+    },
+    "files": {
+      "vi": "posts/security-mindset-software-gamedev-vi.md",
+      "en": "posts/security-mindset-software-gamedev-en.md"
+    }
+  }
+]
