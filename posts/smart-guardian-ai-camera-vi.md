@@ -1,28 +1,26 @@
-## Bài toán thực tế của Camera AI giám sát
+## Vấn đề hay gặp nhất khi làm Camera AI
 
-Khi bắt tay phát triển **Guardian Security AI (`SMART_GUARDIAN`)**, bài học đầu tiên mình rút ra là khoảng cách rất lớn giữa một mô hình chạy đẹp trong notebook và một hệ thống camera an ninh vận hành liên tục 24/7.
+Lúc mới làm **Guardian Security AI (`SMART_GUARDIAN`)**, mô hình **YOLOv8** chạy trên video mẫu khá ổn. Nhưng khi cắm vào camera thật, đủ thứ chuyện bắt đầu xảy ra: ánh sáng thay đổi, góc quay bị khuất, hoặc người cúi xuống nhặt đồ bị nhận nhầm là té ngã.
 
-Các mô hình phát hiện vật thể thời gian thực như **YOLOv8** rất nhanh và nhạy, nhưng trong môi trường thực tế — ánh sáng thay đổi, góc quay hẹp, vật thể bị che khuất — chỉ cần một vài khung hình nhận diện nhầm (ví dụ nhầm vật dụng cầm tay với vũ khí, hoặc người cúi xuống nhặt đồ bị hiểu nhầm là té ngã) sẽ tạo ra hàng loạt **cảnh báo giả (false positives)**. Khi cảnh báo giả xảy ra liên tục, người dùng sẽ mất niềm tin và tắt hệ thống.
+Chỉ cần hệ thống báo nhầm liên tục vài lần là người dùng sẽ tắt luôn vì phiền.
 
-## Kiến trúc xác minh hai lớp (Edge + Cloud GenAI)
+## Cách tôi xử lý: kiểm tra 2 bước
 
-Để giải quyết trọn vẹn bài toán giữa **tốc độ thời gian thực** và **độ tin cậy ngữ cảnh**, mình áp dụng kiến trúc lai hai tầng:
+Thay vì tin ngay kết quả từ một mô hình duy nhất, tôi tách luồng xử lý thành 2 bước:
 
-1. **Tầng 1 — Suy luận thời gian thực tại biên (Edge Inference):**
-   - Sử dụng `YOLOv8` kết hợp `YOLOv8-Pose` để theo dõi đồng thời người, phương tiện, vũ khí và tư thế cơ thể (phát hiện té ngã, va chạm).
-   - Chuyển đổi và tối ưu mô hình sang **OpenVINO** để đạt tốc độ khung hình ổn định ngay cả trên CPU/phần cứng phổ thông.
-2. **Tầng 2 — Tái kiểm chứng ngữ cảnh bằng Cloud Generative AI:**
-   - Khi Tầng 1 kích hoạt cờ nghi ngờ, hệ thống không vội hú còi hay gửi tin nhắn ngay.
-   - Thay vào đó, một khung hình đại diện (snapshot) được gửi tới mô hình **Multimodal Generative AI** để đánh giá lại toàn cảnh (ví dụ phân biệt tình huống nguy hiểm thật với vật thể vô hại).
-   - Chỉ khi vượt qua lớp kiểm chứng, hệ thống mới đồng thời: lưu video bằng chứng vào `evidence/`, phát cảnh báo giọng nói tại chỗ và gửi thông báo kèm ảnh/video tức thì qua **Telegram Bot**.
+1. **Bước 1 — Chạy nhanh tại máy (YOLOv8 + OpenVINO):**
+   - Dùng `YOLOv8` và `YOLOv8-Pose` để phát hiện người, xe, vũ khí, té ngã và va chạm.
+   - Xuất sang **OpenVINO** để máy cấu hình phổ thông (chạy CPU) vẫn giữ được tốc độ khung hình ổn định.
+2. **Bước 2 — Gửi ảnh cho Cloud AI kiểm tra lại:**
+   - Khi bước 1 nghi có sự cố, hệ thống chụp một khung hình (snapshot) gửi lên Cloud AI để xem toàn cảnh có đúng là tình huống nguy hiểm thật hay chỉ là nhận nhầm.
+   - Đúng sự cố thật thì mới lưu video bằng chứng vào thư mục `evidence/`, phát cảnh báo âm thanh và gửi ảnh/video qua **Telegram**.
 
 ```python
-# Minh họa luồng quyết định hai lớp (Two-Stage Verification)
+# Luồng kiểm tra 2 bước gọn nhẹ
 def handle_detection(frame, event_type, confidence):
     if confidence < EDGE_THRESHOLD:
         return False
 
-    # Tầng 2: Xác minh ngữ cảnh bằng Cloud GenAI trước khi cảnh báo
     verified, reason = verify_snapshot_with_cloud_ai(frame, event_type)
     if verified:
         save_evidence_clip(frame, event_type)
@@ -31,13 +29,11 @@ def handle_detection(frame, event_type, confidence):
     return False
 ```
 
-## Những điểm tối ưu kỹ thuật đáng giá
+## Vài chi tiết nhỏ nhưng rất cần
 
-- **Tách luồng giao diện và suy luận:** Giao diện điều khiển xây dựng bằng **PySide6** tách biệt với luồng đọc RTSP/Webcam và luồng gọi API xác minh, đảm bảo ứng dụng không bao giờ bị treo khung hình.
-- **Lưu vết có cấu trúc:** Toàn bộ lịch sử sự kiện được ghi nhận vào **SQLite** giúp tra cứu, đánh giá lại độ chính xác và liên tục tinh chỉnh ngưỡng nhận diện.
-
-> Một hệ thống AI tốt ngoài đời thực không chỉ đo bằng chỉ số mAP trên tập test, mà bằng sự an tâm của người dùng khi bật hệ thống lên mỗi ngày.
+- **Tách luồng giao diện và luồng xử lý video:** Giao diện viết bằng **PySide6** chạy tách biệt với luồng đọc Webcam/RTSP và gọi API, nhờ vậy cửa sổ không bị đơ khi mạng chậm.
+- **Lưu log bằng SQLite:** Lưu lại toàn bộ sự kiện giúp xem lại lịch sử và chỉnh ngưỡng nhận diện dễ hơn nhiều.
 
 ---
 
-Bạn có thể xem thêm mã nguồn dự án tại [SMART_GUARDIAN trên GitHub](https://github.com/manzilnguyen/SMART_GUARDIAN).
+Mã nguồn dự án hiện ở [SMART_GUARDIAN trên GitHub](https://github.com/manzilnguyen/SMART_GUARDIAN).

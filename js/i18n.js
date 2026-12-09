@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Bilingual Portfolio Data — Authentic Engineering Tone (VI / EN)
+   Bilingual Portfolio Data — Natural Vietnamese & Crisp English
    Author: Nguyễn Đức Mạnh (@manzilnguyen)
    ========================================================================== */
 
@@ -18,8 +18,8 @@ window.PORTFOLIO_DATA = {
   i18n: {
     vi: {
       meta: {
-        title: "Nguyễn Đức Mạnh (@manzilnguyen) — AI, Computer Vision, Software, Security & Game Dev",
-        description: "Trang cá nhân & blog kỹ thuật của Nguyễn Đức Mạnh — AI / Computer Vision, Phát triển phần mềm & Web, An toàn thông tin và Phát triển Game."
+        title: "Nguyễn Đức Mạnh (@manzilnguyen) — AI, Phần mềm, An toàn thông tin & Game",
+        description: "Trang cá nhân và blog kỹ thuật của Nguyễn Đức Mạnh — làm về AI / Computer Vision, phần mềm & web, an toàn thông tin và phát triển game."
       },
       nav: {
         about: "Giới thiệu",
@@ -29,111 +29,111 @@ window.PORTFOLIO_DATA = {
         contact: "Liên hệ"
       },
       hero: {
-        status: "Đang mở trao đổi & hợp tác dự án công nghệ",
+        status: "Sẵn sàng hợp tác & trao đổi dự án",
         location: "Việt Nam · GMT+7",
         kicker: "Nguyễn Đức Mạnh · @manzilnguyen",
         name: "Nguyễn Đức Mạnh",
-        benchRole: "AI / CV · Software · Infosec · Game Dev",
-        headlineMain: "Xây dựng hệ thống AI, phần mềm và sản phẩm tương tác",
-        headlineSub: "chạy bền vững ngoài thực tế.",
-        bio: "Mình làm việc tại giao điểm của AI / Computer Vision, Phát triển Phần mềm & Web, An toàn thông tin và Phát triển Game — tập trung đưa thuật toán vào sản phẩm hoàn chỉnh cho giáo dục (AI MaxEdu), tâm lý học, AI Camera giám sát và hệ thống tự động hóa SEO Google.",
-        ctaProjects: "Xem dự án tiêu biểu",
-        ctaBlog: "Đọc bài viết kỹ thuật",
+        benchRole: "AI / CV · Phần mềm · Bảo mật · Game",
+        headlineMain: "Làm AI, phần mềm, bảo mật và game —",
+        headlineSub: "từ ý tưởng đến sản phẩm chạy thật.",
+        bio: "Tôi là Nguyễn Đức Mạnh (manzilnguyen). Tôi tập trung vào 4 mảng: AI / Computer Vision, phát triển phần mềm & web, an toàn thông tin và phát triển game. Các dự án chính gồm AI MaxEdu, AI cho tâm lý học, AI Camera giám sát, phần mềm đa lĩnh vực và Tool SEO Traffic Google.",
+        ctaProjects: "Xem dự án",
+        ctaBlog: "Đọc bài viết",
         ctaContact: "Liên hệ",
         metrics: [
-          { value: "04", label: "Mảng chuyên sâu" },
-          { value: "06+", label: "Hệ thống & Sản phẩm" },
-          { value: "VI/EN", label: "Blog kỹ thuật" }
+          { value: "04", label: "Lĩnh vực chính" },
+          { value: "06+", label: "Dự án đã làm" },
+          { value: "VI/EN", label: "Song ngữ" }
         ],
         benchTabs: [
           {
             key: "vision",
             short: "AI / CV",
-            title: "Thị giác máy tính & AI ứng dụng",
-            desc: "Phát hiện đối tượng thời gian thực, Pose Estimation, tối ưu suy luận OpenVINO và xác minh ngữ cảnh bằng Cloud GenAI — giảm tối đa báo động giả trên camera thực tế.",
-            tags: ["YOLOv8", "OpenVINO", "Pose Estimation", "GenAI"]
+            title: "AI & Thị giác máy tính",
+            desc: "Nhận diện vật thể thời gian thực, ước lượng tư thế (Pose Estimation), tối ưu tốc độ bằng OpenVINO và dùng Cloud AI kiểm tra lại để giảm báo động giả trên camera.",
+            tags: ["YOLOv8", "OpenVINO", "Pose Estimation", "Cloud AI"]
           },
           {
             key: "software",
-            short: "Software",
-            title: "Phần mềm đa lĩnh vực & Nền tảng Web",
-            desc: "Phát triển trọn vẹn ứng dụng Web, Desktop (PySide6, .NET/C#) và công cụ tự động hóa SEO Google — cấu trúc sạch, vận hành ổn định, giải quyết bài toán thực tế.",
+            short: "Phần mềm",
+            title: "Phần mềm & Web đa lĩnh vực",
+            desc: "Phát triển trọn gói ứng dụng Web, Desktop (PySide6, C# / .NET) và các công cụ tự động hóa như Tool SEO Traffic Google hay hệ thống quản lý lịch học.",
             tags: ["Python", "C# / .NET", "Web", "Automation"]
           },
           {
             key: "security",
-            short: "Security",
-            title: "An toàn thông tin & Phòng thủ hệ thống",
-            desc: "Phân tích cơ chế vận hành, đánh giá bề mặt tấn công, bảo vệ luồng dữ liệu nhạy cảm và xây dựng công cụ giám sát nhận diện rủi ro sớm.",
-            tags: ["AppSec", "Threat Analysis", "Privacy", "Audit"]
+            short: "Bảo mật",
+            title: "An toàn thông tin",
+            desc: "Tìm hiểu cơ chế hoạt động của hệ thống, rà soát lỗ hổng, tăng độ an toàn cho ứng dụng và xây dựng công cụ giám sát phát hiện bất thường.",
+            tags: ["AppSec", "System Internals", "Privacy", "Monitoring"]
           },
           {
             key: "game",
             short: "Game",
-            title: "Phát triển Game & Tương tác thời gian thực",
-            desc: "Thiết kế vòng lặp gameplay mượt mà, AI điều khiển hành vi NPC và trải nghiệm tương tác giàu cảm xúc với kỷ luật tối ưu khung hình.",
-            tags: ["Game Loop", "AI NPC", "2D / 3D", "60 FPS UX"]
+            title: "Phát triển Game",
+            desc: "Thiết kế gameplay, lập trình hành vi nhân vật (AI NPC), tối ưu khung hình mượt mà và thử nghiệm các cách điều khiển tương tác mới.",
+            tags: ["Game Loop", "AI NPC", "2D / 3D", "60 FPS"]
           }
         ]
       },
       about: {
         kicker: "Giới thiệu",
-        title: "Làm sản phẩm từ lõi thuật toán đến trải nghiệm cuối cùng",
-        subtitle: "Thay vì dừng ở bản thử nghiệm, mình tập trung kết nối mô hình AI với kỹ thuật phần mềm chắc chắn và tư duy bảo mật ngay từ đầu.",
-        lead: "Mình là Nguyễn Đức Mạnh — người xây dựng phần mềm theo hướng đa lĩnh vực, thích giải các bài toán khó ở ranh giới giữa AI, hệ thống và con người.",
-        p1: "Trong thực tế, một mô hình AI chính xác trên tập dữ liệu thử nghiệm vẫn chưa đủ để tạo ra sản phẩm đáng tin cậy. Nó cần tốc độ suy luận ổn định trên phần cứng phổ thông, kiến trúc phần mềm dễ bảo trì, cơ chế bảo vệ dữ liệu nghiêm túc và giao diện đủ tinh gọn để người dùng sử dụng mỗi ngày.",
-        p2: "Chính vì vậy, mình làm việc song song ở 4 mảng: AI / Computer Vision, Phát triển Phần mềm & Web, An toàn thông tin và Phát triển Game — ứng dụng vào các dự án từ AI MaxEdu, AI cho tâm lý học, AI Camera (Guardian Security AI) đến phần mềm quản trị đa ngành và Tool SEO Traffic Google.",
+        title: "Không chỉ nghiên cứu, mà làm ra sản phẩm dùng được",
+        subtitle: "Kết hợp AI với kỹ thuật phần mềm và bảo mật để hệ thống chạy ổn định khi đưa vào sử dụng thật.",
+        lead: "Tôi là Nguyễn Đức Mạnh — làm kỹ thuật theo hướng đa mảng, trực tiếp xử lý từ phần lõi thuật toán đến hoàn thiện giao diện.",
+        p1: "Một mô hình AI chạy đẹp lúc thử nghiệm vẫn chưa đủ để thành sản phẩm. Khi dùng thật, hệ thống cần chạy đủ nhanh trên máy phổ thông, giao diện dễ thao tác, ít lỗi vặt và giữ kín dữ liệu cho người dùng.",
+        p2: "Vì vậy tôi rèn luyện song song 4 mảng: AI / Computer Vision, phần mềm & web, an toàn thông tin và phát triển game. Nhờ đó tôi có thể tự triển khai trọn vẹn nhiều bài toán khác nhau — từ AI MaxEdu, AI cho tâm lý học, AI Camera (SMART_GUARDIAN) đến phần mềm quản lý và Tool SEO Traffic Google.",
         pillars: [
           {
             idx: "01",
-            title: "AI giải quyết bài toán thực",
-            desc: "Chú trọng độ trễ thấp (OpenVINO, edge inference) và cơ chế kiểm chứng đa lớp để mô hình chạy bền bỉ ngoài môi trường thật thay vì chỉ đẹp trong demo."
+            title: "Ưu tiên chạy ổn định ngoài thực tế",
+            desc: "Chú trọng tốc độ xử lý (như tối ưu OpenVINO cho camera AI) và kiểm tra kỹ các tình huống dễ gây nhầm lẫn thay vì chỉ chạy đẹp trên bộ dữ liệu mẫu."
           },
           {
             idx: "02",
-            title: "Bảo mật ngay từ kiến trúc",
-            desc: "Đưa tư duy An toàn thông tin vào từng dòng code: tách biệt cấu hình nhạy cảm, kiểm soát đầu vào chặt chẽ và bảo vệ tuyệt đối quyền riêng tư người dùng."
+            title: "Chú trọng bảo mật ngay từ lúc viết code",
+            desc: "Tách riêng khóa API và file cấu hình nhạy cảm, kiểm soát chặt dữ liệu đầu vào và tôn trọng quyền riêng tư của người dùng."
           },
           {
             idx: "03",
-            title: "Trải nghiệm gọn gàng, vị nhân sinh",
-            desc: "Dù là nền tảng học tập, trợ lý tâm lý AI hay game tương tác, sản phẩm tốt luôn rõ ràng, mượt mà và phục vụ đúng mục tiêu của con người."
+            title: "Gọn gàng, dễ sử dụng",
+            desc: "Giao diện rõ ràng, phản hồi nhanh, tập trung giải quyết đúng việc người dùng cần thay vì nhồi nhét tính năng thừa."
           }
         ]
       },
       domains: {
-        kicker: "Lĩnh vực chuyên môn",
-        title: "Bốn mảng kỹ thuật bổ trợ lẫn nhau",
-        subtitle: "Mỗi lĩnh vực mang lại một góc nhìn kỹ thuật riêng, kết hợp lại giúp xử lý trọn vẹn từ mô hình đến sản phẩm hoàn chỉnh.",
+        kicker: "Lĩnh vực",
+        title: "Các mảng công nghệ tôi đang làm",
+        subtitle: "Bốn lĩnh vực chính tôi tập trung nghiên cứu và xây dựng dự án.",
         items: [
           {
             num: "01",
             wide: true,
             icon: "vision",
             title: "AI & Computer Vision",
-            desc: "Thiết kế pipeline thị giác máy tính thời gian thực với YOLOv8, Pose Estimation và OpenVINO; kết hợp Generative AI / NLP cho giám sát an ninh (AI Camera), giáo dục thông minh (AI MaxEdu) và phân tích cảm xúc trong tâm lý học.",
-            pipelineLeft: "Camera / Text Input → YOLOv8 + OpenVINO",
-            pipelineRight: "Cloud GenAI Verify",
-            tags: ["YOLOv8", "OpenVINO", "OpenCV", "Pose Estimation", "Generative AI", "NLP"]
+            desc: "Xây dựng hệ thống nhận diện hình ảnh theo thời gian thực với YOLOv8, Pose Estimation và OpenVINO; kết hợp AI tạo sinh và xử lý ngôn ngữ cho AI Camera giám sát, giáo dục (AI MaxEdu) và hỗ trợ tâm lý.",
+            pipelineLeft: "Camera / Văn bản → YOLOv8 + OpenVINO",
+            pipelineRight: "Cloud AI kiểm tra lại",
+            tags: ["YOLOv8", "OpenVINO", "OpenCV", "Pose Estimation", "GenAI", "NLP"]
           },
           {
             num: "02",
             wide: false,
             icon: "shield",
             title: "An toàn thông tin",
-            desc: "Nghiên cứu kiến trúc hệ thống, phân tích bề mặt tấn công, tăng cường bảo mật ứng dụng (AppSec) và phát triển giải pháp giám sát phát hiện bất thường kịp thời.",
-            pipelineLeft: "Threat Model → Hardening",
-            pipelineRight: "Monitoring",
-            tags: ["AppSec", "System Internals", "Threat Analysis", "Privacy-First"]
+            desc: "Nghiên cứu cách vận hành hệ thống, phân tích nguy cơ bảo mật, gia cố ứng dụng (AppSec) và làm công cụ giám sát phát hiện dấu hiệu bất thường.",
+            pipelineLeft: "Phân tích rủi ro → Gia cố hệ thống",
+            pipelineRight: "Giám sát",
+            tags: ["AppSec", "System Internals", "Security", "Privacy"]
           },
           {
             num: "03",
             wide: false,
             icon: "code",
             title: "Phát triển Phần mềm & Web",
-            desc: "Xây dựng trọn gói ứng dụng Web, Desktop (PySide6, .NET/C#) và các bộ công cụ tự động hóa chuyên sâu (quản lý giáo dục, vận hành đa lĩnh vực, Tool SEO Traffic Google).",
-            pipelineLeft: "Web / Desktop / CLI",
-            pipelineRight: "Clean Architecture",
+            desc: "Lập trình trọn gói website, phần mềm máy tính (PySide6, C# / .NET) và các công cụ tự động hóa cho quản lý giáo dục, công việc đa ngành và Tool SEO Traffic Google.",
+            pipelineLeft: "Web / Desktop / Tool",
+            pipelineRight: "Gọn & dễ mở rộng",
             tags: ["Python", "C# / .NET", "HTML/CSS/JS", "PySide6", "SQL", "Automation"]
           },
           {
@@ -141,30 +141,30 @@ window.PORTFOLIO_DATA = {
             wide: true,
             icon: "gamepad",
             title: "Phát triển Game",
-            desc: "Kết hợp tư duy tối ưu vòng lặp thời gian thực, đồ họa 2D/3D, thuật toán AI hành vi nhân vật (FSM / Behavior Trees) và phản hồi tương tác để xây dựng cơ chế gameplay cuốn hút, mượt mà.",
-            pipelineLeft: "Input → Physics & AI NPC → Render",
-            pipelineRight: "Real-Time Loop",
-            tags: ["Game Loops", "AI NPC", "2D / 3D", "Interactive UX", "Frame Optimization"]
+            desc: "Xây dựng cơ chế gameplay, đồ họa 2D/3D, lập trình hành vi nhân vật (AI NPC) và tối ưu tốc độ khung hình để trải nghiệm chơi mượt mà, phản hồi tốt.",
+            pipelineLeft: "Điều khiển → Vật lý & AI NPC → Hiển thị",
+            pipelineRight: "60 FPS mượt mà",
+            tags: ["Game Loop", "AI NPC", "2D / 3D", "UI/UX Game", "Tối ưu hiệu năng"]
           }
         ]
       },
       projects: {
-        kicker: "Dự án tiêu biểu",
-        title: "Các hệ thống và công cụ đã xây dựng",
-        subtitle: "Chọn từng dự án để xem chi tiết bài toán, kiến trúc kỹ thuật và công nghệ áp dụng.",
+        kicker: "Dự án",
+        title: "Một số dự án tôi đã làm",
+        subtitle: "Bấm vào từng dự án để xem rõ bài toán, cách xử lý và công nghệ sử dụng.",
         viewDetail: "Xem chi tiết",
-        viewGithub: "Mở GitHub",
-        githubMoreText: "Xem thêm mã nguồn và các dự án thử nghiệm trên GitHub",
+        viewGithub: "Xem trên GitHub",
+        githubMoreText: "Xem thêm mã nguồn và các dự án khác trên GitHub",
         githubMoreBtn: "Mở GitHub @manzilnguyen",
-        modalStack: "Công nghệ áp dụng",
-        modalHighlights: "Điểm nhấn kỹ thuật",
+        modalStack: "Công nghệ sử dụng",
+        modalHighlights: "Điểm chính",
         modalClose: "Đóng",
         filters: [
           { key: "all", label: "Tất cả" },
           { key: "ai", label: "AI & Vision" },
           { key: "software", label: "Phần mềm & Web" },
-          { key: "security", label: "An toàn thông tin" },
-          { key: "game", label: "Game Dev" }
+          { key: "security", label: "Bảo mật" },
+          { key: "game", label: "Game" }
         ],
         items: [
           {
@@ -173,17 +173,17 @@ window.PORTFOLIO_DATA = {
             categories: ["ai", "software"],
             flagship: true,
             blueprint: "maxedu",
-            tag: "EdTech · Generative AI",
+            tag: "Giáo dục · AI",
             title: "AI MaxEdu",
-            subtitle: "Nền tảng giáo dục thông minh ứng dụng AI",
-            summary: "Hệ thống học tập và quản lý giáo dục tích hợp trợ lý AI cá nhân hóa lộ trình tiếp thu, hướng dẫn giải bài theo từng bước tư duy thay vì chỉ trả đáp án.",
-            details: "AI MaxEdu được xây dựng nhằm nâng cao hiệu quả tự học và hỗ trợ giảng viên quản lý tiến độ đào tạo. Nền tảng kết hợp mô hình AI phản hồi theo ngữ cảnh môn học với cơ chế theo dõi lỗ hổng kiến thức để gợi ý bài luyện tập phù hợp cho từng cá nhân.",
+            subtitle: "Nền tảng học tập & hỗ trợ giáo dục bằng AI",
+            summary: "Hệ thống hỗ trợ học tập tích hợp trợ lý AI gợi ý lộ trình ôn luyện theo năng lực từng người, giải thích bài từng bước thay vì chỉ đưa sẵn đáp án.",
+            details: "AI MaxEdu giúp người học tự ôn tập hiệu quả hơn và hỗ trợ theo dõi tiến độ học tập rõ ràng. Trợ lý AI tập trung phân tích chỗ người học đang vướng, giải thích từng bước dễ hiểu và đề xuất bài tập phù hợp với trình độ hiện tại.",
             highlights: [
-              "Trợ lý AI gợi mở theo phương pháp Socratic, giải thích mạch lạc từng bước tư duy.",
-              "Cá nhân hóa lộ trình ôn tập dựa trên tiến độ và các nội dung người học hay nhầm lẫn.",
-              "Giao diện web gọn gàng, tối ưu cho cả máy tính và điện thoại."
+              "Trợ lý AI hướng dẫn giải bài từng bước, giúp người học hiểu bản chất thay vì chép đáp án.",
+              "Gợi ý nội dung ôn tập dựa trên tiến độ và phần kiến thức hay làm sai.",
+              "Giao diện web gọn gàng, dễ dùng trên cả máy tính lẫn điện thoại."
             ],
-            stack: ["Generative AI", "Python", "Web Platform", "Adaptive Learning", "EdTech"],
+            stack: ["Generative AI", "Python", "Web", "EdTech"],
             github: "https://github.com/manzilnguyen"
           },
           {
@@ -192,17 +192,17 @@ window.PORTFOLIO_DATA = {
             categories: ["ai", "security"],
             flagship: true,
             blueprint: "camera",
-            tag: "Computer Vision · Security AI",
+            tag: "Computer Vision · An ninh",
             title: "AI Camera — Guardian Security AI",
-            subtitle: "Hệ thống camera giám sát thông minh thời gian thực",
-            summary: "Kết hợp YOLOv8, OpenVINO và Cloud GenAI xác minh lớp hai để phát hiện người, phương tiện, vũ khí, té ngã và tai nạn với tỷ lệ báo động giả thấp, cảnh báo ngay qua Telegram.",
-            details: "Guardian Security AI (SMART_GUARDIAN) giải quyết nhược điểm lớn nhất của camera AI thông thường là cảnh báo nhầm. Tầng suy luận biên dùng YOLOv8 + Pose Estimation tối ưu OpenVINO cho tốc độ cao; khi có dấu hiệu nguy hiểm, ảnh chụp được xác minh lại bằng Cloud Generative AI trước khi ghi video bằng chứng và gửi cảnh báo Telegram.",
+            subtitle: "Hệ thống camera AI giám sát theo thời gian thực",
+            summary: "Dùng YOLOv8 + OpenVINO phát hiện người, xe, vũ khí, té ngã và va chạm; gửi ảnh qua Cloud AI kiểm tra lại để giảm báo động giả và nhắn cảnh báo ngay qua Telegram.",
+            details: "Guardian Security AI (SMART_GUARDIAN) xử lý nhược điểm hay gặp nhất ở camera AI là báo nhầm quá nhiều. Hệ thống chạy nhận diện nhanh tại máy bằng YOLOv8 + Pose Estimation tối ưu OpenVINO, sau đó gửi ảnh chụp lên Cloud AI kiểm tra lại ngữ cảnh trước khi lưu video bằng chứng và gửi cảnh báo qua Telegram.",
             highlights: [
-              "Nhận diện thời gian thực người, phương tiện, vũ khí, té ngã (Pose Estimation) và va chạm.",
-              "Kiến trúc xác minh hai lớp bằng Cloud GenAI giúp phân biệt tình huống thật với báo động giả.",
-              "Tối ưu OpenVINO, giao diện PySide6, hỗ trợ Webcam / RTSP IP Camera, lưu log SQLite và cảnh báo Telegram."
+              "Phát hiện thời gian thực người, phương tiện, vũ khí, té ngã (Pose Estimation) và tai nạn.",
+              "Kiểm tra hai lớp bằng Cloud AI giúp hạn chế tối đa báo động giả.",
+              "Tối ưu OpenVINO, giao diện PySide6, hỗ trợ Webcam / RTSP IP Camera, lưu log SQLite và báo Telegram."
             ],
-            stack: ["Python", "YOLOv8", "OpenVINO", "Pose Estimation", "Cloud GenAI", "PySide6", "SQLite"],
+            stack: ["Python", "YOLOv8", "OpenVINO", "Pose Estimation", "Cloud AI", "PySide6", "SQLite"],
             github: "https://github.com/manzilnguyen/SMART_GUARDIAN"
           },
           {
@@ -210,17 +210,17 @@ window.PORTFOLIO_DATA = {
             index: "03",
             categories: ["ai"],
             flagship: false,
-            tag: "Affective AI · Tâm lý học",
+            tag: "AI · Tâm lý học",
             title: "AI cho Tâm lý học",
-            subtitle: "Phân tích sắc thái cảm xúc & hỗ trợ sức khỏe tinh thần",
-            summary: "Ứng dụng NLP và phân tích cảm xúc để nhận diện xu hướng căng thẳng qua ngôn ngữ, hỗ trợ người dùng tự phản chiếu trạng thái tâm lý trong môi trường bảo mật riêng tư.",
-            details: "Dự án kết hợp kỹ thuật xử lý ngôn ngữ tự nhiên với nguyên tắc đạo đức thiết kế AI. Hệ thống phân tích mạch hội thoại thay vì dán nhãn cảm xúc đơn lẻ, đưa ra gợi ý cân bằng tinh thần tinh tế và luôn minh bạch ranh giới hỗ trợ chuyên môn.",
+            subtitle: "Phân tích cảm xúc & hỗ trợ theo dõi sức khỏe tinh thần",
+            summary: "Ứng dụng xử lý ngôn ngữ tự nhiên để nhận diện sắc thái cảm xúc và dấu hiệu căng thẳng qua hội thoại, gợi ý cách cân bằng tâm lý theo hướng kín đáo, bảo mật.",
+            details: "Dự án kết hợp xử lý ngôn ngữ tự nhiên (NLP) để theo dõi thay đổi cảm xúc xuyên suốt cuộc trò chuyện thay vì đánh giá vội qua một câu đơn lẻ. Hệ thống đặt quyền riêng tư lên hàng đầu và luôn nêu rõ giới hạn hỗ trợ, khuyến khích gặp chuyên gia khi cần thiết.",
             highlights: [
-              "Phân tích sắc thái cảm xúc và xu hướng căng thẳng theo chuỗi ngữ cảnh.",
-              "Thiết kế hội thoại tự nhiên đi kèm hàng rào an toàn AI rõ ràng (ethical guardrails).",
-              "Ưu tiên bảo mật và tối thiểu hóa lưu trữ dữ liệu định danh cá nhân."
+              "Phân tích cảm xúc và dấu hiệu căng thẳng theo mạch hội thoại.",
+              "Phản hồi tự nhiên, giữ giới hạn hỗ trợ rõ ràng và an toàn.",
+              "Ưu tiên bảo mật, hạn chế lưu trữ thông tin định danh cá nhân."
             ],
-            stack: ["NLP", "Affective AI", "Sentiment Analysis", "Generative AI", "Privacy-First"],
+            stack: ["NLP", "Sentiment Analysis", "Generative AI", "Python", "Privacy"],
             github: "https://github.com/manzilnguyen"
           },
           {
@@ -228,15 +228,15 @@ window.PORTFOLIO_DATA = {
             index: "04",
             categories: ["software"],
             flagship: false,
-            tag: "Software · Web & Desktop",
+            tag: "Phần mềm · Web & Desktop",
             title: "Phần mềm Đa lĩnh vực",
-            subtitle: "Quản lý giáo dục, điều phối lịch học & công cụ nghiệp vụ",
-            summary: "Chuỗi phần mềm thực tiễn phục vụ nhiều lĩnh vực từ quản lý đào tạo, lịch học (Eudumanage, QuanLyLichHoc) đến các ứng dụng Web và Desktop tối ưu quy trình làm việc.",
-            details: "Kinh nghiệm phát triển nhiều bài toán nghiệp vụ giúp mình chọn đúng công nghệ cho từng quy mô — từ hệ thống C#/.NET quản lý lịch học, phần mềm Desktop PySide6 đến ứng dụng Web tốc độ cao.",
+            subtitle: "Quản lý đào tạo, lịch học & ứng dụng nghiệp vụ",
+            summary: "Nhiều phần mềm Web và Desktop phục vụ công việc thực tế như quản lý đào tạo, sắp xếp lịch học (Eudumanage, QuanLyLichHoc) và các tiện ích quản lý nội bộ.",
+            details: "Qua nhiều dự án ở các lĩnh vực khác nhau, tôi quen với việc phân tích nhanh yêu cầu và chọn đúng công nghệ — từ phần mềm C#/.NET quản lý lịch học, app máy tính PySide6 đến giao diện web quản trị.",
             highlights: [
-              "Xây dựng các hệ thống quản lý giáo dục và lịch học (Eudumanage, QuanLyLichHoc).",
-              "Thiết kế mô-đun dễ bảo trì, tối ưu thao tác nhập liệu và tổng hợp báo cáo.",
-              "Triển khai đa nền tảng trên cả Web và Desktop."
+              "Xây dựng phần mềm quản lý giáo dục và lịch học (Eudumanage, QuanLyLichHoc).",
+              "Code chia mô-đun rõ ràng, dễ bảo trì và mở rộng thêm chức năng.",
+              "Làm được cả Web Application lẫn phần mềm Desktop có cơ sở dữ liệu."
             ],
             stack: ["C# / .NET", "Python", "HTML/CSS/JS", "PySide6", "SQL"],
             github: "https://github.com/manzilnguyen/Eudumanage"
@@ -246,15 +246,15 @@ window.PORTFOLIO_DATA = {
             index: "05",
             categories: ["software", "security"],
             flagship: false,
-            tag: "SEO Engineering · Automation",
+            tag: "SEO · Tự động hóa",
             title: "Tool SEO Traffic Google",
-            subtitle: "Phân tích tìm kiếm & tự động hóa tăng trưởng lưu lượng",
-            summary: "Công cụ hỗ trợ theo dõi tín hiệu tìm kiếm Google, kiểm thử hành vi phiên truy cập tự động, đo lường hiệu suất từ khóa và tối ưu chiến lược SEO kỹ thuật.",
-            details: "Tool SEO Traffic Google kết hợp tự động hóa trình duyệt đa luồng với hệ thống ghi log và thống kê chi tiết, giúp kiểm thử trải nghiệm điều hướng, theo dõi thứ hạng tìm kiếm và giảm thiểu thao tác lặp thủ công.",
+            subtitle: "Công cụ phân tích tìm kiếm & tự động hóa traffic Google",
+            summary: "Công cụ hỗ trợ theo dõi thứ hạng từ khóa Google, tự động hóa kiểm thử phiên truy cập, đo hiệu quả hiển thị và hỗ trợ tối ưu SEO kỹ thuật.",
+            details: "Tool SEO Traffic Google kết hợp tự động hóa trình duyệt đa luồng với hệ thống ghi log chi tiết, giúp theo dõi hiệu suất từ khóa, kiểm tra luồng truy cập và giảm bớt thao tác thủ công lặp đi lặp lại.",
             highlights: [
-              "Theo dõi hiệu suất từ khóa và phân tích tín hiệu hiển thị tìm kiếm Google.",
-              "Điều phối đa luồng ổn định, quản lý phiên linh hoạt và ghi log kiểm thử rõ ràng.",
-              "Hỗ trợ đánh giá Technical SEO và tốc độ phản hồi trang đích."
+              "Theo dõi thứ hạng từ khóa và tín hiệu tìm kiếm trên Google.",
+              "Chạy đa luồng ổn định, dễ tùy chỉnh phiên truy cập và xem log chi tiết.",
+              "Hỗ trợ kiểm tra tốc độ tải và các yếu tố Technical SEO của trang đích."
             ],
             stack: ["Python", "Browser Automation", "SEO Analytics", "Networking", "Multithreading"],
             github: "https://github.com/manzilnguyen"
@@ -264,68 +264,68 @@ window.PORTFOLIO_DATA = {
             index: "06",
             categories: ["game", "ai"],
             flagship: false,
-            tag: "Game Dev · Interactive AI",
-            title: "Game Development & Lab",
-            subtitle: "Cơ chế gameplay, AI hành vi nhân vật & mô phỏng tương tác",
-            summary: "Thử nghiệm và xây dựng sản phẩm game chú trọng vòng lặp thời gian thực mượt mà, AI điều khiển NPC linh hoạt và các cơ chế tương tác kết hợp thị giác máy tính.",
-            details: "Mảng phát triển game giúp rèn luyện tư duy tối ưu hiệu năng từng khung hình, thiết kế trạng thái tương tác sạch và thử nghiệm các cách điều khiển mới lạ giữa người chơi với hệ thống AI.",
+            tag: "Game · Tương tác",
+            title: "Phát triển Game & Thử nghiệm",
+            subtitle: "Gameplay, AI nhân vật (NPC) & điều khiển tương tác",
+            summary: "Xây dựng các dự án game chú trọng cảm giác điều khiển mượt, lập trình hành vi cho nhân vật (NPC) và thử nghiệm kết hợp camera AI vào cách chơi.",
+            details: "Làm game giúp tôi rèn tư duy tối ưu hiệu năng từng khung hình, tổ chức vòng lặp trạng thái gọn gàng và thử nghiệm nhiều ý tưởng tương tác mới giữa người chơi với AI.",
             highlights: [
-              "Xây dựng kiến trúc game loop gọn, xử lý va chạm và phản hồi điều khiển nhạy.",
-              "Ứng dụng FSM / Behavior Trees tạo hành vi NPC có chiều sâu.",
-              "Kết hợp thử nghiệm nhận diện cử chỉ / thị giác máy tính trong gameplay."
+              "Tổ chức vòng lặp game rõ ràng, xử lý va chạm và phản hồi điều khiển nhạy.",
+              "Dùng FSM / Behavior Trees để nhân vật NPC phản ứng tự nhiên hơn.",
+              "Thử nghiệm dùng thị giác máy tính (camera) làm cách điều khiển mới."
             ],
-            stack: ["Game Loop", "AI NPC", "2D / 3D", "Interactive UI", "Performance"],
+            stack: ["Game Loop", "AI NPC", "2D / 3D", "UI/UX Game", "Tối ưu hiệu năng"],
             github: "https://github.com/manzilnguyen"
           }
         ]
       },
       blog: {
-        kicker: "Blog kỹ thuật",
-        title: "Ghi chép thực chiến & chia sẻ chuyên môn",
-        subtitle: "Bài viết về AI, Computer Vision, thiết kế phần mềm, an toàn thông tin và những bài học khi tự tay xây dựng sản phẩm.",
+        kicker: "Blog",
+        title: "Bài viết & Chia sẻ",
+        subtitle: "Nơi tôi ghi lại kinh nghiệm làm AI, phần mềm, an toàn thông tin, làm game và những lỗi thực tế gặp phải khi code.",
         searchPlaceholder: "Tìm bài viết theo tiêu đề, chủ đề, thẻ...",
         allTags: "Tất cả",
         readMore: "Đọc bài",
         minuteRead: "phút đọc",
-        noResults: "Không tìm thấy bài viết phù hợp.",
+        noResults: "Không tìm thấy bài viết nào khớp với từ khóa.",
         draftBadge: "Bản nháp",
         backToList: "Đóng bài viết",
         copyLink: "Sao chép link",
-        linkCopied: "Đã sao chép liên kết bài viết!",
-        loadError: "Không thể tải nội dung bài viết."
+        linkCopied: "Đã sao chép đường dẫn bài viết!",
+        loadError: "Không tải được nội dung bài viết."
       },
       contact: {
-        kicker: "Kết nối",
-        title: "Trao đổi công việc hoặc cùng làm dự án mới",
-        subtitle: "Nếu bạn quan tâm đến hợp tác dự án AI, phần mềm, an toàn thông tin, game hoặc muốn trao đổi kỹ thuật — hãy nhắn trực tiếp cho mình.",
-        emailLabel: "Email trực tiếp",
+        kicker: "Liên hệ",
+        title: "Kết nối & trao đổi công việc",
+        subtitle: "Nếu bạn muốn hợp tác dự án AI, phần mềm, bảo mật, làm game hoặc đơn giản là giao lưu kỹ thuật, cứ nhắn trực tiếp cho tôi.",
+        emailLabel: "Email",
         copyEmail: "Sao chép",
         copied: "Đã sao chép email!",
         sendEmail: "Gửi email",
         linkedinLabel: "LinkedIn",
-        linkedinAction: "Mở hồ sơ LinkedIn",
+        linkedinAction: "Xem trang LinkedIn",
         githubLabel: "GitHub",
         githubAction: "Xem mã nguồn & dự án",
-        formTitle: "Gửi lời nhắn nhanh",
-        formSubtitle: "Điền nhanh thông tin để mở sẵn email gửi thẳng tới hộp thư của mình.",
+        formTitle: "Nhắn nhanh qua Email",
+        formSubtitle: "Điền nhanh thông tin bên dưới để mở sẵn ứng dụng email gửi tới hộp thư của tôi.",
         fieldName: "Tên của bạn",
         fieldNamePh: "Ví dụ: Minh Anh",
         fieldSubject: "Chủ đề",
-        fieldSubjectPh: "Hợp tác dự án AI / Phần mềm / Trao đổi chuyên môn...",
+        fieldSubjectPh: "Hợp tác dự án AI / Phần mềm / Trao đổi kỹ thuật...",
         fieldMessage: "Nội dung",
-        fieldMessagePh: "Chia sẻ ngắn gọn về ý tưởng hoặc dự án bạn quan tâm...",
-        submitBtn: "Mở Email & Gửi tin nhắn"
+        fieldMessagePh: "Viết ngắn gọn nội dung hoặc dự án bạn muốn trao đổi...",
+        submitBtn: "Mở Email để gửi"
       },
       footer: {
-        rights: "© 2026 Nguyễn Đức Mạnh (@manzilnguyen) · AI, Software, Security & Game Dev.",
+        rights: "© 2026 Nguyễn Đức Mạnh (@manzilnguyen) · AI, Phần mềm, Bảo mật & Game.",
         backToTop: "Lên đầu trang"
       }
     },
 
     en: {
       meta: {
-        title: "Nguyen Duc Manh (@manzilnguyen) — AI, Computer Vision, Software, Security & Game Dev",
-        description: "Personal website & technical blog of Nguyen Duc Manh — AI / Computer Vision, Software & Web Engineering, Information Security, and Game Development."
+        title: "Nguyen Duc Manh (@manzilnguyen) — AI, Software, Infosec & Game Dev",
+        description: "Personal site and technical blog of Nguyen Duc Manh — AI / Computer Vision, Software & Web Engineering, Information Security, and Game Development."
       },
       nav: {
         about: "About",
@@ -335,111 +335,111 @@ window.PORTFOLIO_DATA = {
         contact: "Contact"
       },
       hero: {
-        status: "Open to technical collaborations & product engineering",
+        status: "Open to collaborations & technical projects",
         location: "Vietnam · GMT+7",
         kicker: "Nguyen Duc Manh · @manzilnguyen",
         name: "Nguyen Duc Manh",
         benchRole: "AI / CV · Software · Infosec · Game Dev",
-        headlineMain: "Building AI systems, software, and interactive products",
-        headlineSub: "engineered for the real world.",
-        bio: "Working at the intersection of AI / Computer Vision, Software & Web Engineering, Information Security, and Game Development — turning models and ideas into reliable tools including AI MaxEdu, AI for Psychology, real-time AI surveillance cameras, and Google SEO automation.",
-        ctaProjects: "Explore Projects",
-        ctaBlog: "Read Technical Blog",
+        headlineMain: "Building AI, software, security tools, and games —",
+        headlineSub: "from prototype to working product.",
+        bio: "I'm Nguyen Duc Manh (manzilnguyen). I focus on four areas: AI / Computer Vision, software & web development, information security, and game development. Key projects include AI MaxEdu, AI for Psychology, real-time AI surveillance cameras, multi-domain software, and Google SEO Traffic tools.",
+        ctaProjects: "View Projects",
+        ctaBlog: "Read Blog",
         ctaContact: "Contact",
         metrics: [
-          { value: "04", label: "Core Disciplines" },
-          { value: "06+", label: "Built Systems" },
-          { value: "VI/EN", label: "Tech Blog" }
+          { value: "04", label: "Focus Areas" },
+          { value: "06+", label: "Built Projects" },
+          { value: "VI/EN", label: "Bilingual" }
         ],
         benchTabs: [
           {
             key: "vision",
             short: "AI / CV",
-            title: "Computer Vision & Applied AI",
-            desc: "Real-time object detection, Pose Estimation, OpenVINO edge inference, and Cloud GenAI contextual verification — built to keep false alerts low in real environments.",
-            tags: ["YOLOv8", "OpenVINO", "Pose Estimation", "GenAI"]
+            title: "AI & Computer Vision",
+            desc: "Real-time object detection, Pose Estimation, OpenVINO inference speedup, and Cloud AI second-stage checks to cut down camera false alarms.",
+            tags: ["YOLOv8", "OpenVINO", "Pose Estimation", "Cloud AI"]
           },
           {
             key: "software",
             short: "Software",
-            title: "Multi-Domain Software & Web Platforms",
-            desc: "End-to-end Web platforms, Desktop apps (PySide6, .NET/C#), and Google SEO automation utilities — clean structure designed for daily reliability.",
+            title: "Multi-Domain Software & Web",
+            desc: "End-to-end web apps, desktop tools (PySide6, C# / .NET), and automation suites such as Google SEO Traffic tools and academic scheduling software.",
             tags: ["Python", "C# / .NET", "Web", "Automation"]
           },
           {
             key: "security",
             short: "Security",
-            title: "Information Security & Defensive Design",
-            desc: "Studying system internals, attack surface reduction, privacy-first data handling, and intelligent monitoring to detect risks early.",
-            tags: ["AppSec", "Threat Analysis", "Privacy", "Audit"]
+            title: "Information Security",
+            desc: "Understanding system internals, reviewing attack surfaces, hardening applications, and building monitoring tools to catch anomalies early.",
+            tags: ["AppSec", "System Internals", "Privacy", "Monitoring"]
           },
           {
             key: "game",
             short: "Game",
-            title: "Game Development & Real-Time Interaction",
-            desc: "Crafting responsive gameplay loops, adaptive NPC AI behaviors, and tactile visual feedback guided by strict frame-time discipline.",
-            tags: ["Game Loop", "AI NPC", "2D / 3D", "60 FPS UX"]
+            title: "Game Development",
+            desc: "Gameplay mechanics, NPC AI behavior, smooth frame-rate optimization, and experimental interactive controls.",
+            tags: ["Game Loop", "AI NPC", "2D / 3D", "60 FPS"]
           }
         ]
       },
       about: {
         kicker: "About",
-        title: "Engineering products from core algorithms to final experience",
-        subtitle: "Moving beyond isolated prototypes by uniting applied AI with disciplined software architecture and security-first thinking.",
-        lead: "I'm Nguyen Duc Manh — a multi-disciplinary engineer focused on hard problems where AI, systems engineering, and human experience meet.",
-        p1: "High benchmark accuracy alone rarely ships a dependable product. Real-world systems demand low-latency inference on practical hardware, maintainable software architecture, strong privacy boundaries, and clear interfaces people enjoy using daily.",
-        p2: "Working across AI / Computer Vision, Software & Web Engineering, Information Security, and Game Development lets me deliver complete solutions — from AI MaxEdu, AI for Psychology, and Guardian Security AI cameras to cross-domain software suites and Google SEO traffic tools.",
+        title: "Turning ideas and models into practical software",
+        subtitle: "Combining AI with solid software engineering and security habits so systems hold up in daily use.",
+        lead: "I'm Nguyen Duc Manh — a hands-on multi-disciplinary developer comfortable working from core algorithms all the way to the user interface.",
+        p1: "A model that looks good in a quick test isn't a finished product yet. Real deployments need fast inference on everyday hardware, clean interfaces, predictable behavior, and proper care for user data.",
+        p2: "Working across AI / Computer Vision, software & web, information security, and game development lets me build complete products end-to-end — from AI MaxEdu, AI for Psychology, and AI Camera (SMART_GUARDIAN) to management tools and Google SEO Traffic automation.",
         pillars: [
           {
             idx: "01",
-            title: "Production-Minded Applied AI",
-            desc: "Focusing on low latency (OpenVINO, edge execution) and multi-stage verification so intelligent systems stay accurate outside controlled lab demos."
+            title: "Built for real conditions",
+            desc: "Optimizing runtime speed (like OpenVINO for AI cameras) and handling noisy edge cases instead of stopping at clean demo clips."
           },
           {
             idx: "02",
-            title: "Security Built Into Architecture",
-            desc: "Applying Information Security discipline early: separating secrets, validating boundaries, and treating user privacy as a non-negotiable default."
+            title: "Security-minded from the start",
+            desc: "Keeping API keys and configs separated, validating untrusted inputs, and respecting user privacy by default."
           },
           {
             idx: "03",
-            title: "Clear, Human-Centered Craft",
-            desc: "Whether building a learning tool, a mental wellness companion, or an interactive game, good engineering stays calm, fast, and genuinely useful."
+            title: "Clear and straightforward UX",
+            desc: "Clean layouts and fast feedback focused on solving the user's actual job without bloated features."
           }
         ]
       },
       domains: {
-        kicker: "Core Expertise",
-        title: "Four disciplines that sharpen each other",
-        subtitle: "Each field contributes a distinct engineering lens, enabling complete end-to-end execution from model to interface.",
+        kicker: "Expertise",
+        title: "What I work on",
+        subtitle: "Four core areas I study and build projects in.",
         items: [
           {
             num: "01",
             wide: true,
             icon: "vision",
             title: "AI & Computer Vision",
-            desc: "Building real-time vision pipelines with YOLOv8, Pose Estimation, and OpenVINO alongside Generative AI and NLP for smart surveillance (AI Camera), adaptive education (AI MaxEdu), and affective psychology workflows.",
-            pipelineLeft: "Camera / Text Input → YOLOv8 + OpenVINO",
-            pipelineRight: "Cloud GenAI Verify",
-            tags: ["YOLOv8", "OpenVINO", "OpenCV", "Pose Estimation", "Generative AI", "NLP"]
+            desc: "Real-time vision systems using YOLOv8, Pose Estimation, and OpenVINO alongside generative AI and NLP for smart surveillance cameras, education (AI MaxEdu), and psychology support.",
+            pipelineLeft: "Camera / Text → YOLOv8 + OpenVINO",
+            pipelineRight: "Cloud AI Verify",
+            tags: ["YOLOv8", "OpenVINO", "OpenCV", "Pose Estimation", "GenAI", "NLP"]
           },
           {
             num: "02",
             wide: false,
             icon: "shield",
             title: "Information Security",
-            desc: "Analyzing system internals, minimizing attack surfaces, hardening applications (AppSec), and building intelligent monitoring to surface anomalies early.",
-            pipelineLeft: "Threat Model → Hardening",
+            desc: "Studying system internals, assessing security risks, hardening apps (AppSec), and building monitoring tools to flag unusual activity.",
+            pipelineLeft: "Risk Review → Hardening",
             pipelineRight: "Monitoring",
-            tags: ["AppSec", "System Internals", "Threat Analysis", "Privacy-First"]
+            tags: ["AppSec", "System Internals", "Security", "Privacy"]
           },
           {
             num: "03",
             wide: false,
             icon: "code",
-            title: "Software & Web Engineering",
-            desc: "Delivering Web platforms, Desktop software (PySide6, .NET/C#), and purpose-built automation suites spanning education, operations, and Google SEO traffic analytics.",
-            pipelineLeft: "Web / Desktop / CLI",
-            pipelineRight: "Clean Architecture",
+            title: "Software & Web Development",
+            desc: "Building full web apps, desktop software (PySide6, C# / .NET), and automation tools for education management, daily operations, and Google SEO Traffic.",
+            pipelineLeft: "Web / Desktop / Tools",
+            pipelineRight: "Clean & Maintainable",
             tags: ["Python", "C# / .NET", "HTML/CSS/JS", "PySide6", "SQL", "Automation"]
           },
           {
@@ -447,30 +447,30 @@ window.PORTFOLIO_DATA = {
             wide: true,
             icon: "gamepad",
             title: "Game Development",
-            desc: "Combining frame-budget optimization, 2D/3D real-time loops, AI character behaviors (FSM / Behavior Trees), and tactile UX to craft responsive interactive experiences.",
+            desc: "Crafting gameplay loops, 2D/3D graphics, NPC AI behavior, and steady frame rates for responsive interactive play.",
             pipelineLeft: "Input → Physics & AI NPC → Render",
-            pipelineRight: "Real-Time Loop",
-            tags: ["Game Loops", "AI NPC", "2D / 3D", "Interactive UX", "Frame Optimization"]
+            pipelineRight: "Smooth 60 FPS",
+            tags: ["Game Loop", "AI NPC", "2D / 3D", "Game UX", "Optimization"]
           }
         ]
       },
       projects: {
-        kicker: "Selected Work",
-        title: "Systems and tools I have built",
-        subtitle: "Select any project to inspect the problem, architecture choices, and technical stack.",
-        viewDetail: "Inspect Details",
-        viewGithub: "Open GitHub",
-        githubMoreText: "Explore more repositories and engineering experiments on GitHub",
+        kicker: "Projects",
+        title: "Selected work",
+        subtitle: "Click any project to see the problem, approach, and tech stack.",
+        viewDetail: "View Details",
+        viewGithub: "View on GitHub",
+        githubMoreText: "See more code and experiments on GitHub",
         githubMoreBtn: "Open GitHub @manzilnguyen",
         modalStack: "Tech Stack",
-        modalHighlights: "Engineering Highlights",
+        modalHighlights: "Highlights",
         modalClose: "Close",
         filters: [
           { key: "all", label: "All" },
           { key: "ai", label: "AI & Vision" },
           { key: "software", label: "Software & Web" },
-          { key: "security", label: "Infosec" },
-          { key: "game", label: "Game Dev" }
+          { key: "security", label: "Security" },
+          { key: "game", label: "Game" }
         ],
         items: [
           {
@@ -479,17 +479,17 @@ window.PORTFOLIO_DATA = {
             categories: ["ai", "software"],
             flagship: true,
             blueprint: "maxedu",
-            tag: "EdTech · Generative AI",
+            tag: "EdTech · AI",
             title: "AI MaxEdu",
-            subtitle: "AI-Powered Intelligent Education Platform",
-            summary: "Smart learning and academic management platform with an adaptive AI tutor that guides reasoning step-by-step instead of handing out blind answers.",
-            details: "AI MaxEdu helps learners build genuine understanding while giving educators clear visibility into progress. It combines context-aware AI tutoring with adaptive study paths calibrated to each learner's weak spots.",
+            subtitle: "AI-assisted learning & education platform",
+            summary: "Learning platform with an AI tutor that adapts study paths to each student and explains solutions step by step instead of dumping bare answers.",
+            details: "AI MaxEdu helps learners study more effectively while keeping progress easy to track. Its AI assistant spots where a learner is stuck, walks through reasoning clearly, and recommends targeted practice.",
             highlights: [
-              "Socratic step-by-step AI tutoring focused on conceptual mastery.",
-              "Adaptive practice recommendations tuned to individual progress.",
-              "Clean, responsive web interface across desktop and mobile."
+              "Step-by-step AI explanations focused on real understanding rather than copy-pasting answers.",
+              "Adaptive practice suggestions based on progress and frequent mistakes.",
+              "Clean web layout that works smoothly on desktop and mobile."
             ],
-            stack: ["Generative AI", "Python", "Web Platform", "Adaptive Learning", "EdTech"],
+            stack: ["Generative AI", "Python", "Web", "EdTech"],
             github: "https://github.com/manzilnguyen"
           },
           {
@@ -498,17 +498,17 @@ window.PORTFOLIO_DATA = {
             categories: ["ai", "security"],
             flagship: true,
             blueprint: "camera",
-            tag: "Computer Vision · Security AI",
+            tag: "Computer Vision · Security",
             title: "AI Camera — Guardian Security AI",
-            subtitle: "Real-Time Intelligent Surveillance Pipeline",
-            summary: "Combines YOLOv8, OpenVINO, and Cloud GenAI secondary verification to detect persons, vehicles, weapons, falls, and crashes with low false alarms and instant Telegram alerts.",
-            details: "Guardian Security AI (SMART_GUARDIAN) solves the biggest reliability flaw of smart cameras: false positives. Edge detection via YOLOv8 + Pose Estimation + OpenVINO flags candidates quickly, then Cloud GenAI double-checks full-scene context before recording evidence clips and alerting via Telegram.",
+            subtitle: "Real-time AI surveillance camera system",
+            summary: "Uses YOLOv8 + OpenVINO to detect people, vehicles, weapons, falls, and crashes in real time, with Cloud AI re-checking to cut false alarms and send instant Telegram alerts.",
+            details: "Guardian Security AI (SMART_GUARDIAN) tackles the most common flaw of smart cameras: false alarms. Fast local inference with YOLOv8 + Pose Estimation + OpenVINO catches events first, then Cloud AI double-checks a snapshot before saving video clips and alerting via Telegram.",
             highlights: [
-              "Real-time detection for persons, vehicles, weapons, falls (Pose Estimation), and collisions.",
-              "Two-stage Cloud GenAI verification cuts down false alerts in noisy real scenes.",
-              "OpenVINO optimization, PySide6 GUI, Webcam / RTSP IP Camera support, SQLite logs, and Telegram alerts."
+              "Real-time detection of people, vehicles, weapons, falls (Pose Estimation), and collisions.",
+              "Two-stage Cloud AI check significantly reduces false alerts.",
+              "OpenVINO optimization, PySide6 UI, Webcam / RTSP IP Camera support, SQLite logs, and Telegram alerts."
             ],
-            stack: ["Python", "YOLOv8", "OpenVINO", "Pose Estimation", "Cloud GenAI", "PySide6", "SQLite"],
+            stack: ["Python", "YOLOv8", "OpenVINO", "Pose Estimation", "Cloud AI", "PySide6", "SQLite"],
             github: "https://github.com/manzilnguyen/SMART_GUARDIAN"
           },
           {
@@ -516,17 +516,17 @@ window.PORTFOLIO_DATA = {
             index: "03",
             categories: ["ai"],
             flagship: false,
-            tag: "Affective AI · Psychology",
+            tag: "AI · Psychology",
             title: "AI for Psychology",
-            subtitle: "Emotional Nuance Analysis & Mental Wellness Support",
-            summary: "Applies NLP and affective computing to track emotional trends, surface early stress signals, and support calm self-reflection with privacy-first architecture.",
-            details: "Designed around empathy and clear ethical boundaries, the system interprets conversational arcs rather than brittle single-sentence labels, offering grounded reflection prompts while safeguarding sensitive personal data.",
+            subtitle: "Emotion analysis & mental wellness support",
+            summary: "Uses NLP to pick up emotional cues and early signs of stress across conversations, offering private, practical prompts to help users unwind.",
+            details: "Built around natural language understanding across full conversations rather than rigid single-sentence labels, with privacy first and clear boundaries encouraging professional care when needed.",
             highlights: [
-              "Contextual sentiment and stress trajectory analysis across conversations.",
-              "Thoughtful conversational guardrails with transparent support boundaries.",
-              "Privacy-first data architecture minimizing personal identifiers."
+              "Tracks emotional trends and stress signals across conversation context.",
+              "Natural responses with clear, safe support boundaries.",
+              "Privacy-first approach minimizing stored personal identifiers."
             ],
-            stack: ["NLP", "Affective AI", "Sentiment Analysis", "Generative AI", "Privacy-First"],
+            stack: ["NLP", "Sentiment Analysis", "Generative AI", "Python", "Privacy"],
             github: "https://github.com/manzilnguyen"
           },
           {
@@ -535,14 +535,14 @@ window.PORTFOLIO_DATA = {
             categories: ["software"],
             flagship: false,
             tag: "Software · Web & Desktop",
-            title: "Multi-Domain Software Suite",
-            subtitle: "Academic Management, Scheduling & Operational Utilities",
-            summary: "A portfolio of real-world applications spanning education & schedule management (Eudumanage, QuanLyLichHoc) plus custom Web and Desktop tools.",
-            details: "Shipping software across varied domains keeps architecture pragmatic — picking the right stack for each workflow, from C#/.NET academic management suites and PySide6 desktop utilities to responsive web interfaces.",
+            title: "Multi-Domain Software",
+            subtitle: "Academic management, scheduling & business tools",
+            summary: "Web and desktop applications built for practical workflows including academic scheduling (Eudumanage, QuanLyLichHoc) and internal utilities.",
+            details: "Shipping software across different fields keeps architecture pragmatic — choosing the right stack for the job, from C#/.NET scheduling suites and PySide6 desktop apps to web dashboards.",
             highlights: [
-              "Built academic and scheduling systems including Eudumanage and QuanLyLichHoc.",
-              "Modular, maintainable codebases designed for smooth everyday operation.",
-              "Cross-platform delivery across Web and Desktop environments."
+              "Built academic and schedule management tools including Eudumanage and QuanLyLichHoc.",
+              "Clean modular structure that's straightforward to maintain and extend.",
+              "Experience delivering both Web and Desktop apps backed by SQL databases."
             ],
             stack: ["C# / .NET", "Python", "HTML/CSS/JS", "PySide6", "SQL"],
             github: "https://github.com/manzilnguyen/Eudumanage"
@@ -552,15 +552,15 @@ window.PORTFOLIO_DATA = {
             index: "05",
             categories: ["software", "security"],
             flagship: false,
-            tag: "SEO Engineering · Automation",
+            tag: "SEO · Automation",
             title: "Google SEO Traffic Tool",
-            subtitle: "Search Telemetry & Automated Traffic Diagnostics",
-            summary: "Specialized utility for monitoring Google search signals, automating realistic browsing diagnostics, tracking keyword movement, and optimizing Technical SEO.",
-            details: "Combining multi-threaded browser automation with clean logging and analytics, this tool streamlines SERP tracking, page performance diagnostics, and repetitive SEO workflows.",
+            subtitle: "Search tracking & automated Google traffic diagnostics",
+            summary: "Utility for monitoring Google keyword rankings, automating browser session diagnostics, and supporting Technical SEO improvements.",
+            details: "Combines multithreaded browser automation with structured logging to monitor rankings, test navigation flows, and cut down repetitive manual SEO checks.",
             highlights: [
-              "Automated keyword visibility checks and Google search telemetry.",
-              "Configurable multi-threaded session orchestration with structured logs.",
-              "Supports Technical SEO audits and landing-page responsiveness testing."
+              "Tracks Google keyword rankings and search visibility signals.",
+              "Stable multithreaded execution with flexible session config and clear logs.",
+              "Helps inspect page speed and Technical SEO fundamentals."
             ],
             stack: ["Python", "Browser Automation", "SEO Analytics", "Networking", "Multithreading"],
             github: "https://github.com/manzilnguyen"
@@ -570,25 +570,25 @@ window.PORTFOLIO_DATA = {
             index: "06",
             categories: ["game", "ai"],
             flagship: false,
-            tag: "Game Dev · Interactive AI",
-            title: "Game Development & Lab",
-            subtitle: "Gameplay Systems, AI NPCs & Interactive Prototypes",
-            summary: "Interactive game projects focusing on crisp real-time loops, adaptive AI character behavior, and experimental computer-vision controls.",
-            details: "Game development hones strict real-time engineering habits — predictable state machines, low-latency controls, and creative bridges between vision models and interactive play.",
+            tag: "Game · Interactive",
+            title: "Game Development & Experiments",
+            subtitle: "Gameplay systems, NPC AI & interactive controls",
+            summary: "Game prototypes focused on responsive controls, believable NPC behavior, and experimenting with camera-based vision inputs.",
+            details: "Game programming reinforces steady frame-time discipline, clean state management, and creative ways to connect AI with player interaction.",
             highlights: [
-              "Clean game loop architecture with responsive input and collision handling.",
-              "FSM and Behavior Tree patterns powering reactive NPC decisions.",
-              "Experiments combining camera-based computer vision with gameplay."
+              "Clean game loop with crisp controls and collision handling.",
+              "FSM and Behavior Tree patterns for reactive NPC behavior.",
+              "Experiments combining computer vision cameras with gameplay."
             ],
-            stack: ["Game Loop", "AI NPC", "2D / 3D", "Interactive UI", "Performance"],
+            stack: ["Game Loop", "AI NPC", "2D / 3D", "Game UX", "Optimization"],
             github: "https://github.com/manzilnguyen"
           }
         ]
       },
       blog: {
-        kicker: "Technical Blog",
-        title: "Field notes & engineering deep-dives",
-        subtitle: "Practical writing on AI, Computer Vision, software architecture, information security, and lessons from shipping products.",
+        kicker: "Blog",
+        title: "Notes & Articles",
+        subtitle: "Notes on AI, software development, security, game dev, and real bugs or lessons from my projects.",
         searchPlaceholder: "Search articles by title, topic, or tag...",
         allTags: "All",
         readMore: "Read",
@@ -598,29 +598,29 @@ window.PORTFOLIO_DATA = {
         backToList: "Close Article",
         copyLink: "Copy Link",
         linkCopied: "Article link copied!",
-        loadError: "Unable to load article content."
+        loadError: "Could not load article content."
       },
       contact: {
         kicker: "Contact",
-        title: "Let's discuss work or build something together",
-        subtitle: "Interested in collaborating on AI, software engineering, information security, game development, or just talking shop? Reach out directly.",
-        emailLabel: "Direct Email",
+        title: "Get in touch",
+        subtitle: "Want to collaborate on AI, software, security, or game projects — or just talk tech? Reach out directly below.",
+        emailLabel: "Email",
         copyEmail: "Copy",
         copied: "Email copied!",
         sendEmail: "Send Email",
         linkedinLabel: "LinkedIn",
-        linkedinAction: "Open LinkedIn Profile",
+        linkedinAction: "View LinkedIn Profile",
         githubLabel: "GitHub",
         githubAction: "View Code & Projects",
-        formTitle: "Send a Quick Message",
-        formSubtitle: "Fill out the details below to open a pre-formatted email directly to my inbox.",
+        formTitle: "Quick Email",
+        formSubtitle: "Fill out the fields below to open a pre-filled email straight to my inbox.",
         fieldName: "Your Name",
         fieldNamePh: "e.g., Alex Nguyen",
         fieldSubject: "Subject",
-        fieldSubjectPh: "AI Collaboration / Software Project / Technical Chat...",
+        fieldSubjectPh: "AI Project / Software Collaboration / Tech Chat...",
         fieldMessage: "Message",
-        fieldMessagePh: "Share a brief overview of what you'd like to build or discuss...",
-        submitBtn: "Open Email & Send"
+        fieldMessagePh: "Write a short note about what you'd like to discuss...",
+        submitBtn: "Open Email App"
       },
       footer: {
         rights: "© 2026 Nguyen Duc Manh (@manzilnguyen) · AI, Software, Security & Game Dev.",

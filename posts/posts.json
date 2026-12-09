@@ -2,20 +2,19 @@
   {
     "slug": "smart-guardian-ai-camera",
     "date": "2026-11-18",
-    "readTime": 6,
-    "theme": "cyan",
+    "readTime": 5,
     "category": {
       "vi": "AI & Computer Vision",
       "en": "AI & Computer Vision"
     },
     "tags": ["AI", "Computer Vision", "YOLOv8", "OpenVINO"],
     "title": {
-      "vi": "Xây dựng AI Camera giảm báo động giả: Kết hợp YOLOv8, OpenVINO và Cloud GenAI",
-      "en": "Building Low-False-Alarm AI Cameras: Combining YOLOv8, OpenVINO, and Cloud GenAI"
+      "vi": "Giảm báo động giả cho Camera AI bằng YOLOv8, OpenVINO và Cloud AI",
+      "en": "Cutting False Alarms in AI Cameras with YOLOv8, OpenVINO, and Cloud AI"
     },
     "excerpt": {
-      "vi": "Cách mình thiết kế kiến trúc xác minh hai lớp cho Guardian Security AI để nhận diện thời gian thực trên phần cứng phổ thông mà vẫn hạn chế tối đa cảnh báo nhầm.",
-      "en": "How I architected a two-stage verification pipeline in Guardian Security AI for real-time edge inference while dramatically minimizing false alerts."
+      "vi": "Cách tôi xử lý bài toán báo nhầm trên Guardian Security AI: chạy YOLOv8 + OpenVINO tại máy để bắt nhanh, rồi gửi ảnh lên Cloud AI kiểm tra lại trước khi báo Telegram.",
+      "en": "How I cut false positives in Guardian Security AI by combining fast local YOLOv8 + OpenVINO detection with Cloud AI context verification."
     },
     "files": {
       "vi": "posts/smart-guardian-ai-camera-vi.md",
@@ -25,20 +24,19 @@
   {
     "slug": "ai-edtech-psychology",
     "date": "2026-11-26",
-    "readTime": 5,
-    "theme": "violet",
+    "readTime": 4,
     "category": {
-      "vi": "EdTech & Tâm lý học AI",
-      "en": "EdTech & Psychology AI"
+      "vi": "AI cho Giáo dục & Tâm lý",
+      "en": "AI for Education & Psychology"
     },
     "tags": ["AI", "EdTech", "Psychology", "NLP"],
     "title": {
-      "vi": "Khi AI chạm tới Giáo dục & Tâm lý học: Từ cá nhân hóa học tập đến công nghệ thấu cảm",
-      "en": "When AI Meets Education & Psychology: From Adaptive Learning to Empathetic Systems"
+      "vi": "Kinh nghiệm làm AI cho Giáo dục (AI MaxEdu) và Tâm lý học",
+      "en": "Practical Lessons from Building AI MaxEdu and AI for Psychology"
     },
     "excerpt": {
-      "vi": "Những bài học kỹ thuật và đạo đức thiết kế khi phát triển AI MaxEdu và ứng dụng AI hỗ trợ phân tích tâm lý — nơi trải nghiệm con người quan trọng ngang thuật toán.",
-      "en": "Engineering and design lessons from building AI MaxEdu and AI for psychology — where human empathy and privacy matter just as much as model accuracy."
+      "vi": "Khi làm AI cho việc học và hỗ trợ tâm lý, phần khó nhất không phải gọi API mô hình mà là thiết kế cách trả lời có ích và giữ kín dữ liệu cho người dùng.",
+      "en": "Why calling an LLM API is the easy part — and what actually matters when designing helpful AI for students and mental wellness."
     },
     "files": {
       "vi": "posts/ai-edtech-psychology-vi.md",
@@ -48,20 +46,19 @@
   {
     "slug": "security-mindset-software-gamedev",
     "date": "2026-12-03",
-    "readTime": 5,
-    "theme": "emerald",
+    "readTime": 4,
     "category": {
-      "vi": "Software · Security · Game",
+      "vi": "Phần mềm · Bảo mật · Game",
       "en": "Software · Security · Game"
     },
     "tags": ["Security", "Software", "Game Dev", "SEO"],
     "title": {
-      "vi": "Tư duy đa lĩnh vực: Vì sao An toàn thông tin giúp viết Phần mềm và Game tốt hơn",
-      "en": "The Multi-Disciplinary Edge: How Security Thinking Elevates Software and Game Engineering"
+      "vi": "Học An toàn thông tin và làm Game giúp viết Phần mềm tốt hơn thế nào",
+      "en": "How Information Security and Game Dev Make You Better at Software"
     },
     "excerpt": {
-      "vi": "Góc nhìn thực tế về cách kết hợp nền tảng An toàn thông tin, kỹ thuật phần mềm và phát triển game tạo nên những hệ thống bền vững, tối ưu và khó bị phá vỡ.",
-      "en": "Practical reflections on how blending Information Security, Software Engineering, and Game Development leads to more resilient, optimized systems."
+      "vi": "Ghi chép thực tế về những thói quen hay rút ra khi làm song song phần mềm, bảo mật, công cụ SEO và game.",
+      "en": "Practical habits carried over from working across software engineering, security, SEO automation, and game loops."
     },
     "files": {
       "vi": "posts/security-mindset-software-gamedev-vi.md",
