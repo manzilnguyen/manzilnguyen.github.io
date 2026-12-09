@@ -355,10 +355,29 @@
 
     const toggle = document.getElementById("menuToggle");
     const nav = document.getElementById("navLinks");
+    const toolDrop = document.getElementById("toolDropdown");
+    const toolDropBtn = document.getElementById("toolDropdownBtn");
+
+    const closeDropdown = () => {
+      toolDrop?.classList.remove("open");
+      toolDropBtn?.setAttribute("aria-expanded", "false");
+    };
+
+    toolDropBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const next = toolDrop.classList.toggle("open");
+      toolDropBtn.setAttribute("aria-expanded", String(next));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (toolDrop && !toolDrop.contains(e.target)) closeDropdown();
+    });
+
     const closeDrawer = () => {
       nav?.classList.remove("open");
       toggle?.classList.remove("open");
       toggle?.setAttribute("aria-expanded", "false");
+      closeDropdown();
     };
 
     toggle?.addEventListener("click", () => {

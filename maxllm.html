@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MaxLLM — Thư viện Prompt, LLM miễn phí &amp; Model chạy trên máy | Nguyễn Đức Mạnh</title>
+  <meta name="description" content="MaxLLM Hub của Nguyễn Đức Mạnh (@manzilnguyen) — Bộ System Prompt chuyên môn, danh sách LLM &amp; API miễn phí và thư viện Model AI chạy trên máy cá nhân." />
+  <meta name="author" content="Nguyễn Đức Mạnh (manzilnguyen)" />
+  <meta name="theme-color" content="#f4f3ef" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/maxllm.css" />
+
+  <script>
+    (function () {
+      var t = localStorage.getItem("manzil_theme_v4");
+      if (t === "dark" || t === "light") {
+        document.documentElement.setAttribute("data-theme", t);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Floating Pill Navigation -->
+  <div class="nav-shell">
+    <header class="navbar" id="navbar">
+      <a href="index.html" class="brand" aria-label="Nguyễn Đức Mạnh">
+        <span class="brand-mark">
+          <img src="assets/favicon.svg" alt="" width="30" height="30" />
+        </span>
+        <span class="brand-name">MaxLLM <span style="color:var(--ink-muted);font-weight:500;">· manzilnguyen</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link" data-ui="navHome">Trang chủ</a>
+        <a href="index.html#projects" class="nav-link" data-ui="navProjects">Dự án</a>
+        <a href="index.html#blog" class="nav-link" data-ui="navBlog">Blog</a>
+        <a href="maxllm.html" class="nav-link active">Tool · MaxLLM</a>
+        <a href="index.html#contact" class="nav-link" data-ui="navContact">Liên hệ</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button type="button" class="icon-toggle" id="themeToggle" aria-label="Đổi giao diện Sáng / Tối" title="Sáng / Tối">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+
+        <div class="lang-switch" role="group" aria-label="Chuyển ngôn ngữ">
+          <button type="button" class="lang-btn active" data-lang="vi" aria-pressed="true">VI</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main class="container hub-main">
+    <!-- Hero Banner -->
+    <section class="hub-hero">
+      <div class="hub-banner">
+        <div class="hub-banner-inner">
+          <div>
+            <span class="hub-kicker" data-ui="kicker">MAXLLM · CÔNG CỤ AI CỦA NGUYỄN ĐỨC MẠNH</span>
+            <h1 class="hub-title" data-ui="title">MaxLLM Hub</h1>
+            <p class="hub-sub" data-ui="subtitle"></p>
+          </div>
+
+          <div class="hub-counters">
+            <div class="hub-counter-box">
+              <span class="hub-counter-num" id="countPrompts">12</span>
+              <span class="hub-counter-lbl" data-ui="statPrompts">Prompt chọn lọc</span>
+            </div>
+            <div class="hub-counter-box">
+              <span class="hub-counter-num" id="countFree">10</span>
+              <span class="hub-counter-lbl" data-ui="statFree">LLM / API miễn phí</span>
+            </div>
+            <div class="hub-counter-box">
+              <span class="hub-counter-num" id="countLocal">10</span>
+              <span class="hub-counter-lbl" data-ui="statLocal">Model chạy trên máy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Section Switcher -->
+    <div class="hub-tabs-wrap">
+      <div class="hub-tabs" id="hubTabs" role="tablist" aria-label="MaxLLM Sections">
+        <button type="button" class="hub-tab-btn active" data-tab="prompts" role="tab" aria-selected="true">
+          <span data-ui="tabPrompts">Thư viện Prompt</span>
+          <span class="hub-tab-count" id="tabCountPrompts">12</span>
+        </button>
+        <button type="button" class="hub-tab-btn" data-tab="free" role="tab" aria-selected="false">
+          <span data-ui="tabFree">LLM &amp; API miễn phí</span>
+          <span class="hub-tab-count" id="tabCountFree">10</span>
+        </button>
+        <button type="button" class="hub-tab-btn" data-tab="local" role="tab" aria-selected="false">
+          <span data-ui="tabLocal">Model chạy trên máy</span>
+          <span class="hub-tab-count" id="tabCountLocal">10</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search & Dynamic Sub-Filters -->
+    <div class="hub-controls">
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="hubSearch" autocomplete="off" placeholder="Tìm kiếm..." />
+      </div>
+      <div class="filter-strip" id="hubSubFilters" role="tablist">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- Active Panel Grid -->
+    <section aria-live="polite">
+      <div class="hub-grid" id="hubGrid">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Local Setup Guide (visible only on Local Models tab) -->
+      <details class="local-guide" id="localGuide" hidden>
+        <summary data-ui="guideTitle">Hướng dẫn nhanh: Chạy LLM cục bộ miễn phí trên máy tính (Ollama / LM Studio)</summary>
+        <ol class="local-guide-steps" id="localGuideSteps"></ol>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/favicon.svg" alt="" width="22" height="22" />
+          <span>MaxLLM · manzilnguyen.github.io</span>
+        </div>
+        <p class="footer-meta" data-ui="footerRights"></p>
+      </div>
+      <a href="index.html" class="btn btn-outline btn-sm" data-ui="backPortfolio">Về trang cá nhân</a>
+    </div>
+  </footer>
+
+  <!-- Full Prompt Modal -->
+  <div class="modal-overlay" id="promptModal" role="dialog" aria-modal="true" aria-labelledby="promptModalTitle" hidden>
+    <div class="modal-panel" style="max-width: 720px; padding: clamp(22px, 3.2vw, 34px);">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+        <span class="hub-cat-pill" id="promptModalCat"></span>
+        <button type="button" class="modal-close" id="closePromptModal" aria-label="Đóng">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <h2 class="modal-title" id="promptModalTitle"></h2>
+      <p class="modal-subtitle" id="promptModalDesc"></p>
+
+      <div class="prompt-full-box" id="promptModalText"></div>
+
+      <div class="modal-section">
+        <h4 class="modal-section-label" id="promptModalModelsLabel"></h4>
+        <div class="tag-row" id="promptModalModels"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary btn-sm" id="promptModalCopyBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span id="promptModalCopyLabel">Sao chép Prompt</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="closePromptModalBtn">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/maxllm-data.js"></script>
+  <script src="js/maxllm.js"></script>
+</body>
+</html>

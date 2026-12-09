@@ -26,6 +26,8 @@ window.PORTFOLIO_DATA = {
         domains: "Lĩnh vực",
         projects: "Dự án",
         blog: "Blog",
+        tools: "Tool",
+        maxllmSub: "Thư viện Prompt, LLM miễn phí & Local AI",
         contact: "Liên hệ"
       },
       hero: {
@@ -284,6 +286,8 @@ window.PORTFOLIO_DATA = {
         domains: "Expertise",
         projects: "Projects",
         blog: "Blog",
+        tools: "Tools",
+        maxllmSub: "Prompt Library, Free LLMs & Local AI",
         contact: "Contact"
       },
       hero: {

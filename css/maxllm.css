@@ -1,0 +1,414 @@
+/* ==========================================================================
+   MaxLLM Hub Stylesheet — Harmonized with Luxury Editorial Studio
+   ========================================================================== */
+
+.hub-hero {
+  padding: clamp(28px, 4vw, 52px) 0 clamp(32px, 4vw, 44px);
+}
+
+.hub-banner {
+  background: var(--studio-bg);
+  color: var(--studio-ink);
+  border-radius: var(--radius-xl);
+  padding: clamp(32px, 5vw, 60px) clamp(22px, 4.5vw, 56px);
+  box-shadow: 0 28px 70px -24px rgba(10, 12, 20, 0.42);
+  position: relative;
+  overflow: hidden;
+}
+
+.hub-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 86% 18%, rgba(37, 82, 232, 0.28), transparent 46%),
+    radial-gradient(circle at 12% 90%, rgba(14, 165, 233, 0.14), transparent 42%);
+}
+
+.hub-banner-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 28px 40px;
+  align-items: end;
+}
+
+.hub-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #93b4ff;
+  margin-bottom: 14px;
+}
+
+.hub-kicker::before {
+  content: "";
+  width: 18px;
+  height: 1.5px;
+  background: var(--accent);
+}
+
+.hub-title {
+  margin: 0 0 12px;
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+}
+
+.hub-sub {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.3vw, 1.04rem);
+  color: var(--studio-muted);
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+.hub-counters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hub-counter-box {
+  padding: 16px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--studio-border);
+  text-align: center;
+}
+
+.hub-counter-num {
+  display: block;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.hub-counter-lbl {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--studio-muted);
+  margin-top: 5px;
+}
+
+/* Main 3-Section Tab Switcher */
+.hub-tabs-wrap {
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hub-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.hub-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s var(--ease-expo);
+}
+
+.hub-tab-btn:hover {
+  color: var(--ink);
+}
+
+.hub-tab-btn.active {
+  background: var(--ink);
+  color: var(--bg-elevated);
+}
+
+.hub-tab-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.16);
+}
+
+.hub-tab-btn.active .hub-tab-count {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Search & Filter Toolbar */
+.hub-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+/* Cards Grid */
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.hub-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hub-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.3s var(--ease-expo), box-shadow 0.3s ease, border-color 0.22s ease;
+}
+
+.hub-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-float);
+  border-color: var(--border-strong);
+}
+
+.hub-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hub-cat-pill {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.hub-meta-mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.hub-card-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.hub-card-desc {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--ink-secondary);
+  line-height: 1.62;
+  flex-grow: 1;
+}
+
+/* Prompt Preview Snippet inside Card */
+.prompt-snippet {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hub-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  margin-top: 2px;
+  border-top: 1px solid var(--border);
+}
+
+/* Ollama Command Box */
+.cmd-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--code-bg);
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  overflow: hidden;
+}
+
+.cmd-box code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cmd-copy {
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.cmd-copy:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Hardware Specs Bar */
+.spec-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.spec-pill {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--bg-muted);
+  color: var(--ink);
+}
+
+.spec-pill-ram {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Local Setup Guide Accordion */
+.local-guide {
+  margin-top: 24px;
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.local-guide summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.local-guide-steps {
+  margin: 14px 0 0;
+  padding-left: 20px;
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
+  display: grid;
+  gap: 8px;
+}
+
+.local-guide-steps code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--bg-muted);
+  color: var(--ink);
+}
+
+/* Prompt Detail Modal Content */
+.prompt-full-box {
+  margin: 16px 0 22px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.hub-empty {
+  grid-column: 1 / -1;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--ink-muted);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.hub-main {
+  padding-bottom: clamp(64px, 8vw, 108px);
+}
+
+@media (max-width: 1040px) {
+  .hub-banner-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .hub-grid,
+  .hub-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-tabs {
+    width: 100%;
+    border-radius: 16px;
+    justify-content: stretch;
+  }
+
+  .hub-tab-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+  }
+}

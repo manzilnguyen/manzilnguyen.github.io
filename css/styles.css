@@ -276,6 +276,105 @@ select {
   font-weight: 600;
 }
 
+/* Tool Dropdown inside Floating Pill Nav */
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-chevron {
+  transition: transform 0.22s var(--ease-expo);
+}
+
+.nav-dropdown.open .nav-chevron {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  min-width: 280px;
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-float);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.24s var(--ease-expo), visibility 0.2s ease;
+  z-index: 1000;
+}
+
+.nav-dropdown.open .nav-dropdown-menu,
+.nav-dropdown:hover .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.nav-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 11px;
+  transition: background 0.18s ease;
+}
+
+.nav-dropdown-item:hover {
+  background: var(--bg);
+}
+
+.dropdown-item-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.dropdown-item-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  flex: 1;
+  min-width: 0;
+}
+
+.dropdown-item-text strong {
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.dropdown-item-text small {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.dropdown-ext {
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.nav-dropdown-item:hover .dropdown-ext {
+  color: var(--accent);
+}
+
 .nav-controls {
   display: flex;
   align-items: center;
@@ -2018,6 +2117,29 @@ select {
     align-items: center;
     padding: 10px 14px;
     font-size: 0.98rem;
+  }
+
+  .nav-dropdown-trigger {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav-dropdown-menu {
+    position: static;
+    transform: none !important;
+    min-width: 0;
+    box-shadow: none;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    margin: 4px 0 6px;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .nav-dropdown.open .nav-dropdown-menu {
+    display: block;
   }
 
   .projects-band-wrap {
