@@ -104,6 +104,11 @@
       .join("");
   }
 
+  function getPromptText(p) {
+    if (!p || !p.prompt) return "";
+    return typeof p.prompt === "string" ? p.prompt : (p.prompt.en || p.prompt.vi || "");
+  }
+
   function renderGrid() {
     const grid = document.getElementById("hubGrid");
     const guide = document.getElementById("localGuide");
@@ -118,7 +123,7 @@
       const items = data.prompts.filter((p) => {
         if (state.subFilter !== "all" && p.category !== state.subFilter) return false;
         if (!q) return true;
-        const hay = [p.title[state.lang], p.desc[state.lang], p.prompt[state.lang], ...p.models, getCategoryLabel(p.category)].join(" ").toLowerCase();
+        const hay = [p.title[state.lang], p.desc[state.lang], getPromptText(p), ...p.models, getCategoryLabel(p.category)].join(" ").toLowerCase();
         return hay.includes(q);
       });
 
@@ -133,11 +138,11 @@
             <article class="hub-card" data-open-prompt="${esc(p.id)}" tabindex="0" role="button">
               <div class="hub-card-top">
                 <span class="hub-cat-pill">${esc(getCategoryLabel(p.category))}</span>
-                <span class="hub-meta-mono">${esc(p.models.slice(0, 3).join(" · "))}</span>
+                <span class="hub-meta-mono">EN · ${esc(p.models.slice(0, 3).join(" / "))}</span>
               </div>
               <h3 class="hub-card-title">${esc(p.title[state.lang])}</h3>
               <p class="hub-card-desc">${esc(p.desc[state.lang])}</p>
-              <div class="prompt-snippet">${esc(p.prompt[state.lang])}</div>
+              <div class="prompt-snippet">${esc(getPromptText(p))}</div>
               <div class="hub-card-foot">
                 <button type="button" class="mini-btn" data-open-prompt="${esc(p.id)}">${esc(ui.viewFull)}</button>
                 <button type="button" class="mini-btn mini-btn-accent" data-copy-prompt="${esc(p.id)}" data-stop-card="true">
@@ -238,7 +243,7 @@
     document.getElementById("promptModalCat").textContent = getCategoryLabel(p.category);
     document.getElementById("promptModalTitle").textContent = p.title[state.lang];
     document.getElementById("promptModalDesc").textContent = p.desc[state.lang];
-    document.getElementById("promptModalText").textContent = p.prompt[state.lang];
+    document.getElementById("promptModalText").textContent = getPromptText(p);
     document.getElementById("promptModalModelsLabel").textContent = ui.modalModels;
     document.getElementById("promptModalModels").innerHTML = p.models.map((m) => `<span class="tag">${esc(m)}</span>`).join("");
     document.getElementById("promptModalCopyLabel").textContent = ui.copyPrompt;
@@ -394,7 +399,7 @@
       const copyPromptBtn = e.target.closest("[data-copy-prompt]");
       if (copyPromptBtn) {
         const p = data.prompts.find((item) => item.id === copyPromptBtn.dataset.copyPrompt);
-        if (p) copyText(p.prompt[state.lang], getUi().copiedPrompt);
+        if (p) copyText(getPromptText(p), getUi().copiedPrompt);
         return;
       }
 
@@ -429,7 +434,7 @@
 
     document.getElementById("promptModalCopyBtn")?.addEventListener("click", () => {
       const p = data.prompts.find((item) => item.id === state.openPromptId);
-      if (p) copyText(p.prompt[state.lang], getUi().copiedPrompt);
+      if (p) copyText(getPromptText(p), getUi().copiedPrompt);
     });
 
     document.addEventListener("keydown", (e) => {
