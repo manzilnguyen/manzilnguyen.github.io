@@ -8,7 +8,7 @@ window.PORTFOLIO_DATA = {
     name: "Nguyễn Đức Mạnh",
     nameEn: "Nguyen Duc Manh",
     handle: "@manzilnguyen",
-    avatar: "https://avatars.githubusercontent.com/u/106687197?v=4",
+    avatar: "assets/avatar.jpg",
     email: "nguyenducmanh061811@gmail.com",
     github: "https://github.com/manzilnguyen",
     linkedin: "https://www.linkedin.com/in/%C4%91%E1%BB%A9c-m%E1%BA%A1nh-39bb3b20a/",
