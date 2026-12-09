@@ -205,23 +205,23 @@
           : "";
 
         return `
-          <article class="blog-row ${post.cover ? "blog-row-has-thumb" : ""}" data-slug="${esc(post.slug)}" tabindex="0" role="button">
+          <article class="blog-row" data-slug="${esc(post.slug)}" tabindex="0" role="button">
+            ${coverHtml}
             <div class="blog-row-meta">
-              <span>${dateFmt}</span>
               <span class="blog-row-cat">${category}</span>
-              <span>${post.readTime || 4} ${t.minuteRead}</span>
+              <span>${dateFmt} · ${post.readTime || 4} ${t.minuteRead}</span>
               ${post.isDraft ? `<span class="draft-pill">${t.draftBadge}</span>` : ""}
             </div>
             <div class="blog-row-main">
-              ${coverHtml}
               <div class="blog-row-content">
                 <h3 class="blog-row-title">${title}</h3>
                 <p class="blog-row-excerpt">${excerpt}</p>
                 <div class="tag-row">${tagsHtml}</div>
               </div>
             </div>
-            <div class="blog-row-arrow" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <div class="blog-row-arrow">
+              <span>${t.readMore}</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </div>
           </article>
         `;

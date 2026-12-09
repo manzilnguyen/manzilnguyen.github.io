@@ -1,131 +1,141 @@
 /* ==========================================================================
-   Main Portfolio Controller — Precision Industrial Tech Edition
-   - Dark / Light Theme toggle (persisted)
-   - Bilingual VI / EN engine (persisted)
-   - Live Vietnam GMT+7 Clock
-   - Interactive Hero Focus Bench with bespoke technical vector schematics
-   - Asymmetric 12-Col Bento Domains + Flagship Blueprint Projects
-   - Full mobile/tablet/desktop navigation & accessibility support
+   Main Controller — Bright Commercial Tech Studio
+   - Light-first with Dark Mode toggle (manzil_theme_v3)
+   - Interactive 3D Hero Showcase & Smooth Card Tilt (desktop pointer only)
+   - Animated Number Counters, Capabilities Marquee, Visual Product Mockups
+   - Bilingual VI/EN switcher, Project filters/modal, Contact actions
    ========================================================================== */
 
 (function () {
   const LANG_KEY = "manzil_lang_v1";
-  const THEME_KEY = "manzil_theme_v2";
+  const THEME_KEY = "manzil_theme_v3";
 
   let currentLang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "vi";
-  let activeBenchKey = "vision";
+  let activeShowcaseKey = "vision";
   let activeProjectFilter = "all";
   let openProjectId = null;
 
-  /* -------------------- Bespoke Crisp Icons & Vector Schematics -------------------- */
+  const isTouchDevice = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   const DOMAIN_ICONS = {
-    vision: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/><path d="M4 4h3M4 4v3M20 4h-3M20 4v3M4 20h3M4 20v-3M20 20h-3M20 20v-3"/></svg>`,
-    code: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" x2="10" y1="4" y2="20"/></svg>`,
-    shield: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>`,
-    gamepad: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><circle cx="15.5" cy="13" r="0.8" fill="currentColor"/><circle cx="18" cy="11" r="0.8" fill="currentColor"/><rect width="20" height="12" x="2" y="6" rx="4"/></svg>`
+    vision: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+    code: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+    shield: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>`,
+    gamepad: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><circle cx="15.5" cy="13" r="0.8" fill="currentColor"/><circle cx="18" cy="11" r="0.8" fill="currentColor"/><rect width="20" height="12" x="2" y="6" rx="4"/></svg>`
   };
 
-  const BENCH_SCHEMATICS = {
+  /* Rich Commercial Mini-UI Visuals for Hero Showcase & All 6 Project Cards */
+  const SHOWCASE_PREVIEWS = {
     vision: `
-      <svg class="schematic-svg" viewBox="0 0 360 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="10" y="14" width="112" height="68" rx="6" stroke="currentColor" stroke-opacity="0.22"/>
-        <path d="M22 30V22H30M110 30V22H102M22 66V74H30M110 66V74H102" stroke="var(--accent)" stroke-width="1.6"/>
-        <rect x="34" y="28" width="38" height="40" rx="2" stroke="var(--accent)" stroke-dasharray="3 2" stroke-width="1.3"/>
-        <circle cx="53" cy="39" r="4" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.4"/>
-        <path d="M53 43V56M46 48H60M53 56L47 64M53 56L59 64" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.3"/>
-        <text x="76" y="38" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="8">0.94</text>
-        <path d="M126 48H154" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4"/>
-        <polygon points="154,45 160,48 154,51" fill="currentColor" fill-opacity="0.45"/>
-        <rect x="164" y="24" width="76" height="48" rx="6" stroke="currentColor" stroke-opacity="0.25"/>
-        <text x="202" y="45" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">OpenVINO</text>
-        <text x="202" y="59" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5">YOLOv8 EDGE</text>
-        <path d="M244 48H268" stroke="var(--accent)" stroke-width="1.4"/>
-        <polygon points="268,45 274,48 268,51" fill="var(--accent)"/>
-        <rect x="278" y="24" width="72" height="48" rx="6" stroke="var(--accent)" stroke-opacity="0.75"/>
-        <text x="314" y="45" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">GenAI</text>
-        <text x="314" y="59" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5">2ND VERIFY</text>
-      </svg>
+      <div class="mini-ui" style="max-width:none;">
+        <div class="mini-ui-bar"><span>GUARDIAN CAM · RTSP LIVE</span><span class="mini-pill mp-green">OpenVINO 32 FPS</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:0.78rem;">
+          <span style="font-weight:600;color:var(--text);">YOLOv8 + Pose Detection</span>
+          <span class="mini-pill mp-blue">Cloud AI Verified</span>
+        </div>
+        <div class="mini-prog"><span style="width:94%"></span></div>
+      </div>
     `,
     software: `
-      <svg class="schematic-svg" viewBox="0 0 360 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="14" y="16" width="96" height="64" rx="6" stroke="currentColor" stroke-opacity="0.24"/>
-        <line x1="14" y1="30" x2="110" y2="30" stroke="currentColor" stroke-opacity="0.16"/>
-        <rect x="24" y="40" width="44" height="6" rx="2" fill="currentColor" fill-opacity="0.24"/>
-        <rect x="24" y="52" width="70" height="5" rx="2" fill="currentColor" fill-opacity="0.14"/>
-        <rect x="24" y="63" width="32" height="7" rx="2" fill="var(--accent)"/>
-        <path d="M114 48H140" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4"/>
-        <rect x="144" y="18" width="92" height="60" rx="6" stroke="var(--accent)" stroke-opacity="0.7"/>
-        <text x="190" y="44" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">CORE ENGINE</text>
-        <text x="190" y="58" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="7.5">API · SEO · CLI</text>
-        <path d="M240 48H264" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4"/>
-        <rect x="268" y="20" width="78" height="24" rx="5" stroke="currentColor" stroke-opacity="0.25"/>
-        <text x="307" y="35" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8">SQL / DATA</text>
-        <rect x="268" y="52" width="78" height="24" rx="5" stroke="currentColor" stroke-opacity="0.25"/>
-        <text x="307" y="67" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="8">WORKFLOWS</text>
-      </svg>
+      <div class="mini-ui" style="max-width:none;">
+        <div class="mini-ui-bar"><span>SOFTWARE &amp; SEO SUITE</span><span class="mini-pill mp-blue">Web · Desktop</span></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:0.73rem;text-align:center;">
+          <div style="padding:7px;border-radius:8px;background:var(--bg-soft);font-weight:700;">Web UI</div>
+          <div style="padding:7px;border-radius:8px;background:var(--bg-soft);font-weight:700;">C# / .NET</div>
+          <div style="padding:7px;border-radius:8px;background:var(--bg-soft);font-weight:700;color:var(--primary);">SEO Tool</div>
+        </div>
+      </div>
     `,
     security: `
-      <svg class="schematic-svg" viewBox="0 0 360 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="14" y="24" width="76" height="48" rx="6" stroke="currentColor" stroke-opacity="0.24"/>
-        <text x="52" y="46" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="8">TRAFFIC</text>
-        <text x="52" y="59" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8">INPUTS</text>
-        <path d="M94 48H132" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4"/>
-        <polygon points="180,14 224,28 224,55 180,82 136,55 136,28" stroke="var(--accent)" stroke-width="1.6"/>
-        <path d="M168 48L176 56L194 38" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M228 48H266" stroke="var(--accent)" stroke-width="1.4"/>
-        <rect x="270" y="24" width="76" height="48" rx="6" stroke="currentColor" stroke-opacity="0.24"/>
-        <text x="308" y="46" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600">AUDITED</text>
-        <text x="308" y="59" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5">LOG &amp; ALERT</text>
-      </svg>
+      <div class="mini-ui" style="max-width:none;">
+        <div class="mini-ui-bar"><span>SECURITY CHECK · APPSEC</span><span class="mini-pill mp-violet">Protected</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.78rem;font-weight:600;">
+          <span>Auth · Input Filter · Logs</span>
+          <span style="color:#059669;">100% OK</span>
+        </div>
+        <div class="mini-prog"><span style="width:100%;background:linear-gradient(90deg,#7c3aed,#2563eb)"></span></div>
+      </div>
     `,
     game: `
-      <svg class="schematic-svg" viewBox="0 0 360 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="18" y="24" width="84" height="48" rx="6" stroke="currentColor" stroke-opacity="0.24"/>
-        <text x="60" y="45" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">INPUT</text>
-        <text x="60" y="58" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5">CTRL / CV</text>
-        <path d="M106 48H132" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4"/>
-        <rect x="136" y="18" width="96" height="60" rx="6" stroke="var(--accent)" stroke-opacity="0.75"/>
-        <text x="184" y="43" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">SIM + AI NPC</text>
-        <text x="184" y="58" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5">FSM / 16.6ms</text>
-        <path d="M236 48H262" stroke="var(--accent)" stroke-width="1.4"/>
-        <rect x="266" y="24" width="76" height="48" rx="6" stroke="currentColor" stroke-opacity="0.24"/>
-        <text x="304" y="45" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">RENDER</text>
-        <text x="304" y="58" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5">60 FPS LOOP</text>
-      </svg>
+      <div class="mini-ui" style="max-width:none;">
+        <div class="mini-ui-bar"><span>GAME ENGINE · LOOP</span><span class="mini-pill mp-amber">60 FPS</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.78rem;font-weight:600;">
+          <span>Physics · AI NPC · Controls</span>
+          <span style="color:var(--primary);">16.6ms</span>
+        </div>
+        <div class="mini-prog"><span style="width:88%;background:linear-gradient(90deg,#d97706,#2563eb)"></span></div>
+      </div>
     `
   };
 
-  const PROJECT_BLUEPRINTS = {
+  const PROJECT_VISUALS = {
     maxedu: `
-      <svg class="schematic-svg" viewBox="0 0 420 88" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="10" y="14" width="110" height="60" rx="6" stroke="currentColor" stroke-opacity="0.22"/>
-        <text x="65" y="40" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">LEARNER</text>
-        <text x="65" y="55" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5">PROGRESS MAP</text>
-        <path d="M124 44H152" stroke="var(--accent)" stroke-width="1.4"/>
-        <rect x="156" y="10" width="118" height="68" rx="6" stroke="var(--accent)" stroke-opacity="0.75"/>
-        <text x="215" y="38" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">AI MAXEDU</text>
-        <text x="215" y="54" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5">SOCRATIC TUTOR</text>
-        <path d="M278 44H306" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4"/>
-        <rect x="310" y="14" width="100" height="60" rx="6" stroke="currentColor" stroke-opacity="0.22"/>
-        <text x="360" y="40" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">ADAPTIVE</text>
-        <text x="360" y="55" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5">STUDY PATH</text>
-      </svg>
+      <div class="mini-ui">
+        <div class="mini-ui-bar"><span>AI MaxEdu</span><span class="mini-pill mp-blue">AI Tutor</span></div>
+        <div style="font-size:0.76rem;font-weight:600;color:var(--text);margin-bottom:6px;">Lộ trình ôn luyện thông minh</div>
+        <div class="mini-prog"><span style="width:86%"></span></div>
+        <div style="display:flex;justify-content:space-between;font-size:0.68rem;color:var(--text-muted);">
+          <span>Giải thích từng bước</span><span style="color:#2563eb;font-weight:700;">86%</span>
+        </div>
+      </div>
     `,
     camera: `
-      <svg class="schematic-svg" viewBox="0 0 420 88" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="10" y="12" width="118" height="64" rx="6" stroke="currentColor" stroke-opacity="0.22"/>
-        <path d="M20 26V19H27M118 26V19H111M20 62V69H27M118 62V69H111" stroke="var(--accent)" stroke-width="1.5"/>
-        <text x="69" y="42" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">RTSP / CAM</text>
-        <text x="69" y="56" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="7.5">YOLOv8 + POSE</text>
-        <path d="M132 44H156" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4"/>
-        <rect x="160" y="14" width="104" height="60" rx="6" stroke="var(--accent)" stroke-opacity="0.75"/>
-        <text x="212" y="41" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">CLOUD AI</text>
-        <text x="212" y="55" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5">FALSE-ALARM CUT</text>
-        <path d="M268 44H292" stroke="var(--accent)" stroke-width="1.4"/>
-        <rect x="296" y="14" width="114" height="60" rx="6" stroke="currentColor" stroke-opacity="0.22"/>
-        <text x="353" y="41" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">TELEGRAM</text>
-        <text x="353" y="55" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="7.5">VIDEO EVIDENCE</text>
-      </svg>
+      <div class="mini-ui">
+        <div class="mini-ui-bar"><span>SMART_GUARDIAN</span><span class="mini-pill mp-green">LIVE</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <span style="font-size:0.75rem;font-weight:700;">YOLOv8 + OpenVINO</span>
+          <span class="mini-pill mp-blue">Telegram Alert</span>
+        </div>
+        <div style="height:26px;border-radius:7px;border:1.5px dashed #2563eb;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:0.66rem;font-weight:600;color:var(--primary);">
+          [ Pose + Cloud AI Check ]
+        </div>
+      </div>
+    `,
+    psychology: `
+      <div class="mini-ui">
+        <div class="mini-ui-bar"><span>Mind AI</span><span class="mini-pill mp-violet">NLP</span></div>
+        <svg viewBox="0 0 220 44" width="100%" height="44" fill="none" aria-hidden="true">
+          <path d="M4 34 C 34 32, 48 16, 82 20 C 114 24, 136 10, 174 14 C 194 16, 206 10, 216 8" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="82" cy="20" r="3.5" fill="#7c3aed"/>
+          <circle cx="174" cy="14" r="3.5" fill="#2563eb"/>
+        </svg>
+        <div style="font-size:0.68rem;color:var(--text-muted);text-align:right;">Phân tích cảm xúc · Riêng tư</div>
+      </div>
+    `,
+    software: `
+      <div class="mini-ui">
+        <div class="mini-ui-bar"><span>Eudumanage · Apps</span><span class="mini-pill mp-green">.NET / PySide6</span></div>
+        <div style="display:grid;gap:6px;">
+          <div style="height:9px;width:92%;border-radius:4px;background:var(--bg-soft);"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <div style="height:22px;border-radius:6px;background:rgba(5,150,105,0.12);border:1px solid rgba(5,150,105,0.22);"></div>
+            <div style="height:22px;border-radius:6px;background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.2);"></div>
+          </div>
+        </div>
+      </div>
+    `,
+    seo: `
+      <div class="mini-ui">
+        <div class="mini-ui-bar"><span>SEO Traffic Google</span><span class="mini-pill mp-amber">+Traffic</span></div>
+        <div style="display:flex;align-items:flex-end;gap:6px;height:44px;padding-top:6px;">
+          <span style="flex:1;height:38%;border-radius:4px;background:#fde68a;"></span>
+          <span style="flex:1;height:52%;border-radius:4px;background:#fcd34d;"></span>
+          <span style="flex:1;height:66%;border-radius:4px;background:#fbbf24;"></span>
+          <span style="flex:1;height:82%;border-radius:4px;background:#f59e0b;"></span>
+          <span style="flex:1;height:100%;border-radius:4px;background:#2563eb;"></span>
+        </div>
+      </div>
+    `,
+    game: `
+      <div class="mini-ui">
+        <div class="mini-ui-bar"><span>Game Dev Lab</span><span class="mini-pill mp-rose">60 FPS</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.74rem;font-weight:700;margin-bottom:7px;">
+          <span>Gameplay &amp; AI NPC</span>
+          <span style="color:#e11d48;">2D / 3D</span>
+        </div>
+        <div class="mini-prog"><span style="width:92%;background:linear-gradient(90deg,#e11d48,#f59e0b)"></span></div>
+      </div>
     `
   };
 
@@ -145,90 +155,114 @@
     return path.split(".").reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : null), obj);
   }
 
-  /* -------------------- Theme Switcher (Dark / Light) -------------------- */
+  /* -------------------- Light / Dark Theme -------------------- */
   function syncThemeIcons(theme) {
     const sun = document.querySelector("#themeToggle .icon-sun");
     const moon = document.querySelector("#themeToggle .icon-moon");
     if (sun && moon) {
-      sun.hidden = theme === "light";
-      moon.hidden = theme !== "light";
+      sun.hidden = theme !== "dark";
+      moon.hidden = theme === "dark";
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", theme === "light" ? "#f6f6f4" : "#09090b");
+      metaTheme.setAttribute("content", theme === "dark" ? "#0b1120" : "#ffffff");
     }
   }
 
   function setTheme(theme) {
-    const next = theme === "light" ? "light" : "dark";
+    const next = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
     localStorage.setItem(THEME_KEY, next);
     syncThemeIcons(next);
-    window.redrawDotMatrix?.();
   }
 
-  /* -------------------- Live Vietnam Clock -------------------- */
-  function startClock() {
-    const el = document.getElementById("liveClock");
-    if (!el) return;
-    const update = () => {
-      try {
-        el.textContent = new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Asia/Ho_Chi_Minh",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: false
-        }).format(new Date());
-      } catch {
-        el.textContent = new Date().toTimeString().slice(0, 8);
+  /* -------------------- Smooth 3D Tilt on Desktop -------------------- */
+  function bindTiltCards() {
+    if (isTouchDevice || prefersReducedMotion) return;
+    document.addEventListener("mousemove", (e) => {
+      const card = e.target.closest(".tilt-card");
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width - 0.5;
+      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      const rx = (-py * 6).toFixed(2);
+      const ry = (px * 6).toFixed(2);
+      card.style.transform = `perspective(950px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+    });
+
+    document.addEventListener("mouseout", (e) => {
+      const card = e.target.closest(".tilt-card");
+      if (card && !card.contains(e.relatedTarget)) {
+        card.style.transform = "";
       }
-    };
-    update();
-    setInterval(update, 1000);
+    });
   }
 
-  /* -------------------- Render Hero Focus Bench -------------------- */
-  function renderHeroBench(t) {
-    const tabsEl = document.getElementById("benchTabs");
-    const metricsEl = document.getElementById("benchMetrics");
-    const tabs = t.hero.benchTabs;
-    const current = tabs.find((item) => item.key === activeBenchKey) || tabs[0];
+  /* -------------------- Animated Number Counter -------------------- */
+  let countersAnimated = false;
+  function animateStats(stats) {
+    const container = document.getElementById("showcaseStats");
+    if (!container) return;
+
+    container.innerHTML = stats
+      .map(
+        (s) => `
+          <div class="stat-item">
+            <span class="stat-num" data-target="${s.num}" data-suffix="${s.suffix}">${prefersReducedMotion || countersAnimated ? s.num + s.suffix : "0" + s.suffix}</span>
+            <span class="stat-lbl">${s.label}</span>
+          </div>
+        `
+      )
+      .join("");
+
+    if (prefersReducedMotion || countersAnimated) return;
+    countersAnimated = true;
+
+    const nums = container.querySelectorAll(".stat-num");
+    const duration = 900;
+    const start = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      nums.forEach((el) => {
+        const target = Number(el.dataset.target || 0);
+        const suffix = el.dataset.suffix || "";
+        el.textContent = `${Math.round(target * eased)}${suffix}`;
+      });
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* -------------------- Render Hero Showcase & Marquee -------------------- */
+  function renderHeroShowcase(t) {
+    const tabsEl = document.getElementById("showcaseTabs");
+    const tabs = t.hero.showcaseTabs;
+    const current = tabs.find((item) => item.key === activeShowcaseKey) || tabs[0];
 
     if (tabsEl) {
       tabsEl.innerHTML = tabs
         .map(
           (tab) => `
-            <button type="button" class="bench-tab ${tab.key === current.key ? "active" : ""}" data-bench="${tab.key}" role="tab" aria-selected="${tab.key === current.key}">
-              ${tab.short}
+            <button type="button" class="showcase-tab ${tab.key === current.key ? "active" : ""}" data-showcase="${tab.key}" role="tab" aria-selected="${tab.key === current.key}">
+              ${tab.label}
             </button>
           `
         )
         .join("");
     }
 
-    const schem = document.getElementById("benchSchematic");
-    if (schem) schem.innerHTML = BENCH_SCHEMATICS[current.key] || BENCH_SCHEMATICS.vision;
-    const titleEl = document.getElementById("benchStageTitle");
-    if (titleEl) titleEl.textContent = current.title;
-    const descEl = document.getElementById("benchStageDesc");
-    if (descEl) descEl.textContent = current.desc;
-    const tagsEl = document.getElementById("benchStageTags");
-    if (tagsEl) {
-      tagsEl.innerHTML = current.tags.map((tag) => `<span class="tag">${tag}</span>`).join("");
-    }
+    document.getElementById("showcasePreview").innerHTML = SHOWCASE_PREVIEWS[current.key] || SHOWCASE_PREVIEWS.vision;
+    document.getElementById("showcaseTitle").textContent = current.title;
+    document.getElementById("showcaseDesc").textContent = current.desc;
+    document.getElementById("showcaseTags").innerHTML = current.tags.map((tag) => `<span class="tag">${tag}</span>`).join("");
 
-    if (metricsEl) {
-      metricsEl.innerHTML = t.hero.metrics
-        .map(
-          (m) => `
-            <div class="bench-metric">
-              <span class="bench-metric-val">${m.value}</span>
-              <span class="bench-metric-lbl">${m.label}</span>
-            </div>
-          `
-        )
-        .join("");
+    animateStats(t.hero.stats);
+
+    const marqueeEl = document.getElementById("marqueeTrack");
+    if (marqueeEl) {
+      const itemsHtml = t.hero.marquee.map((m) => `<span class="marquee-pill"><i></i>${m}</span>`).join("");
+      marqueeEl.innerHTML = itemsHtml + itemsHtml;
     }
   }
 
@@ -239,8 +273,8 @@
     el.innerHTML = t.about.pillars
       .map(
         (p) => `
-          <div class="pillar-row">
-            <span class="pillar-idx">${p.idx}</span>
+          <div class="card card-interactive pillar-card">
+            <span class="pillar-icon">${p.idx}</span>
             <div>
               <h3 class="pillar-title">${p.title}</h3>
               <p class="pillar-desc">${p.desc}</p>
@@ -251,24 +285,20 @@
       .join("");
   }
 
-  /* -------------------- Render 12-Col Bento Domains -------------------- */
+  /* -------------------- Render Domains -------------------- */
   function renderDomains(t) {
     const el = document.getElementById("domainsGrid");
     if (!el) return;
     el.innerHTML = t.domains.items
       .map(
         (d) => `
-          <article class="bento-cell ${d.wide ? "bento-wide" : "bento-narrow"}">
-            <div class="bento-head">
-              <div class="bento-icon">${DOMAIN_ICONS[d.icon] || DOMAIN_ICONS.code}</div>
-              <span class="bento-num">${d.num}</span>
+          <article class="card card-interactive tilt-card domain-card">
+            <div class="domain-top">
+              <div class="domain-icon ${d.tone}">${DOMAIN_ICONS[d.icon] || DOMAIN_ICONS.code}</div>
+              <span class="domain-num">${d.num}</span>
             </div>
-            <h3 class="bento-title">${d.title}</h3>
-            <p class="bento-desc">${d.desc}</p>
-            <div class="bento-visual">
-              <span>${d.pipelineLeft}</span>
-              <span class="bento-visual-accent">${d.pipelineRight}</span>
-            </div>
+            <h3 class="domain-title">${d.title}</h3>
+            <p class="domain-desc">${d.desc}</p>
             <div class="tag-row">
               ${d.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
             </div>
@@ -278,41 +308,11 @@
       .join("");
   }
 
-  /* -------------------- Render Projects (Flagship + Secondary) -------------------- */
-  function projectCardMarkup(p, t, isFlagshipCard) {
-    const bp = isFlagshipCard && p.blueprint && PROJECT_BLUEPRINTS[p.blueprint]
-      ? `<div class="project-blueprint" aria-hidden="true">${PROJECT_BLUEPRINTS[p.blueprint]}</div>`
-      : "";
-    return `
-      <article class="project-card ${isFlagshipCard ? "project-card-flagship" : ""}" data-project-id="${p.id}" tabindex="0" role="button">
-        ${bp}
-        <div class="project-top">
-          <span class="project-cat">${p.tag}</span>
-          <span class="project-index-num">${p.index}</span>
-        </div>
-        <h3 class="project-title">${p.title}</h3>
-        <p class="project-sub">${p.subtitle}</p>
-        <p class="project-summary">${p.summary}</p>
-        <div class="tag-row">
-          ${p.stack.slice(0, 4).map((s) => `<span class="tag">${s}</span>`).join("")}
-        </div>
-        <div class="project-foot">
-          <span class="project-cta">
-            <span>${t.projects.viewDetail}</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </span>
-          <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="project-gh" aria-label="${t.projects.viewGithub}" title="${t.projects.viewGithub}" data-stop-modal="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          </a>
-        </div>
-      </article>
-    `;
-  }
-
+  /* -------------------- Render Visual Project Cards -------------------- */
   function renderProjects(t) {
     const filtersEl = document.getElementById("projectFilters");
-    const container = document.getElementById("projectsContainer");
-    if (!filtersEl || !container) return;
+    const gridEl = document.getElementById("projectsGrid");
+    if (!filtersEl || !gridEl) return;
 
     filtersEl.innerHTML = t.projects.filters
       .map(
@@ -328,18 +328,34 @@
       (item) => activeProjectFilter === "all" || item.categories.includes(activeProjectFilter)
     );
 
-    if (activeProjectFilter === "all") {
-      const flagships = filtered.filter((p) => p.flagship);
-      const rest = filtered.filter((p) => !p.flagship);
-      container.innerHTML = `
-        <div class="projects-flagship">${flagships.map((p) => projectCardMarkup(p, t, true)).join("")}</div>
-        <div class="projects-secondary">${rest.map((p) => projectCardMarkup(p, t, false)).join("")}</div>
-      `;
-    } else {
-      container.innerHTML = `
-        <div class="projects-secondary">${filtered.map((p) => projectCardMarkup(p, t, Boolean(p.flagship))).join("")}</div>
-      `;
-    }
+    gridEl.innerHTML = filtered
+      .map(
+        (p) => `
+          <article class="card card-interactive tilt-card project-card" data-project-id="${p.id}" tabindex="0" role="button">
+            <div class="project-visual ${p.tone}">
+              ${PROJECT_VISUALS[p.visual] || ""}
+            </div>
+            <div class="project-body">
+              <span class="project-cat">${p.tag}</span>
+              <h3 class="project-title">${p.title}</h3>
+              <p class="project-summary">${p.summary}</p>
+              <div class="tag-row">
+                ${p.stack.slice(0, 3).map((s) => `<span class="tag">${s}</span>`).join("")}
+              </div>
+              <div class="project-foot">
+                <span class="project-cta">
+                  <span>${t.projects.viewDetail}</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+                <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="project-gh" aria-label="${t.projects.viewGithub}" title="${t.projects.viewGithub}" data-stop-modal="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        `
+      )
+      .join("");
   }
 
   /* -------------------- Project Modal -------------------- */
@@ -402,7 +418,7 @@
     if (subIn) subIn.placeholder = t.contact.fieldSubjectPh;
     if (msgIn) msgIn.placeholder = t.contact.fieldMessagePh;
 
-    renderHeroBench(t);
+    renderHeroShowcase(t);
     renderAboutPillars(t);
     renderDomains(t);
     renderProjects(t);
@@ -414,6 +430,7 @@
   /* -------------------- Scroll Progress, Reveal & Scrollspy -------------------- */
   function initScroll() {
     const progress = document.getElementById("scrollProgress");
+    const navbar = document.getElementById("navbar");
     const sections = Array.from(document.querySelectorAll("section[id]"));
     const navLinks = Array.from(document.querySelectorAll(".nav-link[href^='#']"));
 
@@ -423,8 +440,9 @@
       if (progress && total > 0) {
         progress.style.width = `${Math.min(100, (y / total) * 100)}%`;
       }
+      navbar?.classList.toggle("scrolled", y > 16);
 
-      const offset = y + 130;
+      const offset = y + 135;
       let activeId = "";
       sections.forEach((sec) => {
         if (offset >= sec.offsetTop) activeId = sec.id;
@@ -457,18 +475,15 @@
 
   /* -------------------- Events -------------------- */
   function bindEvents() {
-    // Theme toggle
     document.getElementById("themeToggle")?.addEventListener("click", () => {
-      const curr = document.documentElement.getAttribute("data-theme") || "dark";
+      const curr = document.documentElement.getAttribute("data-theme") || "light";
       setTheme(curr === "dark" ? "light" : "dark");
     });
 
-    // Language switch
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
     });
 
-    // Mobile nav drawer
     const toggle = document.getElementById("menuToggle");
     const nav = document.getElementById("navLinks");
     const closeDrawer = () => {
@@ -488,18 +503,16 @@
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 860) closeDrawer();
+      if (window.innerWidth > 820) closeDrawer();
     });
 
-    // Interactive Hero Bench tabs
-    document.getElementById("benchTabs")?.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-bench]");
+    document.getElementById("showcaseTabs")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-showcase]");
       if (!btn) return;
-      activeBenchKey = btn.dataset.bench;
-      renderHeroBench(window.PORTFOLIO_DATA.i18n[currentLang]);
+      activeShowcaseKey = btn.dataset.showcase;
+      renderHeroShowcase(window.PORTFOLIO_DATA.i18n[currentLang]);
     });
 
-    // Project filters
     document.getElementById("projectFilters")?.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-filter]");
       if (!btn) return;
@@ -507,14 +520,13 @@
       renderProjects(window.PORTFOLIO_DATA.i18n[currentLang]);
     });
 
-    // Project cards open modal
-    const projectsContainer = document.getElementById("projectsContainer");
-    projectsContainer?.addEventListener("click", (e) => {
+    const projectsGrid = document.getElementById("projectsGrid");
+    projectsGrid?.addEventListener("click", (e) => {
       if (e.target.closest("[data-stop-modal]")) return;
       const card = e.target.closest("[data-project-id]");
       if (card) openProjectModal(card.dataset.projectId);
     });
-    projectsContainer?.addEventListener("keydown", (e) => {
+    projectsGrid?.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         const card = e.target.closest("[data-project-id]");
         if (card) {
@@ -524,7 +536,6 @@
       }
     });
 
-    // Close modals
     const projectModal = document.getElementById("projectModal");
     document.getElementById("closeProjectModal")?.addEventListener("click", closeProjectModal);
     document.getElementById("closeProjectModalBtn")?.addEventListener("click", closeProjectModal);
@@ -540,14 +551,12 @@
       }
     });
 
-    // Copy email
     document.getElementById("copyEmailBtn")?.addEventListener("click", () => {
       const email = window.PORTFOLIO_DATA.profile.email;
       if (navigator.clipboard) navigator.clipboard.writeText(email);
       showToast(window.PORTFOLIO_DATA.i18n[currentLang].contact.copied);
     });
 
-    // Quick message form
     document.getElementById("contactForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("senderName").value.trim();
@@ -555,21 +564,21 @@
       const message = document.getElementById("senderMessage").value.trim();
       const email = window.PORTFOLIO_DATA.profile.email;
 
-      const fullSubject = `[Portfolio] ${subject}`;
+      const fullSubject = `[Liên hệ] ${subject}`;
       const fullBody =
         currentLang === "vi"
-          ? `Xin chào Đức Mạnh,\n\nMình là ${name}.\n\n${message}\n\n---\nGửi từ manzilnguyen.github.io`
+          ? `Chào Đức Mạnh,\n\nMình là ${name}.\n\n${message}\n\n---\nGửi từ manzilnguyen.github.io`
           : `Hi Duc Manh,\n\nMy name is ${name}.\n\n${message}\n\n---\nSent via manzilnguyen.github.io`;
 
       window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(fullSubject)}&body=${encodeURIComponent(fullBody)}`;
     });
   }
 
-  /* -------------------- Bootstrap -------------------- */
+  /* -------------------- Init -------------------- */
   document.addEventListener("DOMContentLoaded", async () => {
-    const savedTheme = document.documentElement.getAttribute("data-theme") || "dark";
+    const savedTheme = document.documentElement.getAttribute("data-theme") || "light";
     syncThemeIcons(savedTheme);
-    startClock();
+    bindTiltCards();
     bindEvents();
     initScroll();
     applyLanguage(currentLang);

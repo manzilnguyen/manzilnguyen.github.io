@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Nguyễn Đức Mạnh (@manzilnguyen) — AI, Computer Vision, Software, Security & Game Dev</title>
-  <meta name="description" content="Trang cá nhân & blog kỹ thuật của Nguyễn Đức Mạnh — AI / Computer Vision, Phát triển phần mềm & Web, An toàn thông tin và Phát triển Game." />
+  <title>Nguyễn Đức Mạnh — Phát triển AI, Phần mềm, An toàn thông tin &amp; Game</title>
+  <meta name="description" content="Trang cá nhân của Nguyễn Đức Mạnh (@manzilnguyen) — AI / Computer Vision, phát triển phần mềm &amp; web, an toàn thông tin và làm game." />
   <meta name="author" content="Nguyễn Đức Mạnh (manzilnguyen)" />
-  <meta name="theme-color" content="#09090b" />
+  <meta name="theme-color" content="#ffffff" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://manzilnguyen.github.io/" />
-  <meta property="og:title" content="Nguyễn Đức Mạnh (@manzilnguyen) — AI, Software, Security & Game Dev" />
-  <meta property="og:description" content="AI / Computer Vision, Phát triển phần mềm & Web, An toàn thông tin và Phát triển Game. Dự án AI MaxEdu, AI Camera, AI cho Tâm lý học và Blog kỹ thuật." />
+  <meta property="og:title" content="Nguyễn Đức Mạnh (@manzilnguyen) — AI, Phần mềm &amp; Giải pháp Công nghệ" />
+  <meta property="og:description" content="AI / Computer Vision, Phần mềm &amp; Web, An toàn thông tin và Phát triển Game. Dự án AI MaxEdu, AI Camera, AI cho Tâm lý học, Tool SEO Traffic Google." />
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/106687197?v=4" />
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -20,11 +20,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 
-  <!-- Apply saved theme before paint to prevent flash -->
   <script>
     (function () {
-      var t = localStorage.getItem("manzil_theme_v2");
-      if (t === "light" || t === "dark") {
+      var t = localStorage.getItem("manzil_theme_v3");
+      if (t === "dark" || t === "light") {
         document.documentElement.setAttribute("data-theme", t);
       }
     })();
@@ -36,18 +35,18 @@
   <!-- Navigation -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Nguyễn Đức Mạnh Home">
+      <a href="#top" class="brand" aria-label="Nguyễn Đức Mạnh">
         <span class="brand-mark">
-          <img src="assets/favicon.svg" alt="" width="30" height="30" />
+          <img src="assets/favicon.svg" alt="" width="34" height="34" />
         </span>
         <span class="brand-wordmark">
-          <span class="brand-name">manzilnguyen<span class="brand-dot">.</span></span>
-          <span class="brand-sub">Nguyễn Đức Mạnh</span>
+          <span class="brand-name">Nguyễn Đức Mạnh</span>
+          <span class="brand-sub">@manzilnguyen</span>
         </span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
-        <a href="#about" class="nav-link" data-i18n="nav.about">Giới thiệu</a>
+        <a href="#about" class="nav-link" data-i18n="nav.about">Về mình</a>
         <a href="#domains" class="nav-link" data-i18n="nav.domains">Lĩnh vực</a>
         <a href="#projects" class="nav-link" data-i18n="nav.projects">Dự án</a>
         <a href="#blog" class="nav-link" data-i18n="nav.blog">Blog</a>
@@ -55,17 +54,17 @@
       </nav>
 
       <div class="nav-controls">
-        <button type="button" class="icon-toggle" id="themeToggle" aria-label="Toggle Dark / Light Theme" title="Dark / Light">
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <button type="button" class="icon-toggle" id="themeToggle" aria-label="Đổi giao diện Sáng / Tối" title="Sáng / Tối">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
         </button>
 
-        <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <div class="lang-switch" role="group" aria-label="Chuyển ngôn ngữ">
           <button type="button" class="lang-btn active" data-lang="vi" aria-pressed="true">VI</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
 
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">
           <span></span>
           <span></span>
           <span></span>
@@ -77,27 +76,20 @@
   <main id="top">
     <!-- ==================== HERO ==================== -->
     <section class="hero">
-      <canvas id="dotMatrixCanvas" class="hero-dotmatrix" aria-hidden="true"></canvas>
+      <div class="hero-aurora" aria-hidden="true"></div>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
 
       <div class="container hero-inner">
-        <div class="hero-meta-bar">
-          <span class="meta-availability">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.status">Sẵn sàng hợp tác &amp; trao đổi dự án</span>
-          </span>
-          <div class="meta-telemetry">
-            <span data-i18n="hero.location">Việt Nam · GMT+7</span>
-            <span id="liveClock" aria-label="Vietnam Local Time">--:--:--</span>
-          </div>
-        </div>
-
         <div class="hero-grid">
           <div class="hero-copy reveal">
-            <p class="hero-kicker" data-i18n="hero.kicker">Nguyễn Đức Mạnh · @manzilnguyen</p>
+            <div class="hero-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.status">Sẵn sàng hợp tác dự án</span>
+            </div>
 
             <h1 class="hero-title">
-              <span data-i18n="hero.headlineMain">Làm AI, phần mềm, bảo mật và game —</span>
-              <span class="hero-title-muted" data-i18n="hero.headlineSub">từ ý tưởng đến sản phẩm chạy thật.</span>
+              <span data-i18n="hero.name">Nguyễn Đức Mạnh</span>
+              <span class="hero-role-highlight" data-i18n="hero.roleHighlight">Phát triển AI, Phần mềm &amp; Giải pháp Công nghệ</span>
             </h1>
 
             <p class="hero-bio" data-i18n="hero.bio"></p>
@@ -105,113 +97,123 @@
             <div class="hero-actions">
               <a href="#projects" class="btn btn-primary">
                 <span data-i18n="hero.ctaProjects">Xem dự án</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </a>
-              <a href="#blog" class="btn btn-secondary" data-i18n="hero.ctaBlog">Đọc bài viết</a>
-              <a href="#contact" class="btn btn-ghost" data-i18n="hero.ctaContact">Liên hệ</a>
+              <a href="#contact" class="btn btn-secondary" data-i18n="hero.ctaContact">Liên hệ ngay</a>
+              <a href="#blog" class="btn btn-ghost" data-i18n="hero.ctaBlog">Đọc Blog</a>
             </div>
 
-            <div class="hero-quick-links">
+            <div class="hero-trust-row">
               <a href="https://github.com/manzilnguyen" target="_blank" rel="noopener noreferrer" class="quick-link">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-                <span>github.com/manzilnguyen</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                <span>GitHub</span>
               </a>
               <a href="https://www.linkedin.com/in/%C4%91%E1%BB%A9c-m%E1%BA%A1nh-39bb3b20a/" target="_blank" rel="noopener noreferrer" class="quick-link">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
                 <span>LinkedIn</span>
               </a>
               <a href="mailto:nguyenducmanh061811@gmail.com" class="quick-link">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                 <span>nguyenducmanh061811@gmail.com</span>
               </a>
             </div>
           </div>
 
-          <!-- Interactive Engineering Focus Bench -->
-          <aside class="focus-bench reveal" aria-label="Interactive Expertise Overview">
-            <div class="bench-top">
-              <div class="portrait-box">
-                <img
-                  src="https://avatars.githubusercontent.com/u/106687197?v=4"
-                  alt="Nguyễn Đức Mạnh"
-                  class="portrait-img"
-                  loading="eager"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <div class="portrait-fallback" aria-hidden="true">MN</div>
+          <!-- Interactive 3D Showcase Card -->
+          <aside class="hero-stage reveal" style="--delay: 120ms" aria-label="Hồ sơ tương tác">
+            <div class="float-chip float-chip-1" aria-hidden="true">
+              <span class="float-chip-dot" style="background:#2563eb"></span>
+              <span data-i18n="hero.float1">AI Camera · YOLOv8 + OpenVINO</span>
+            </div>
+
+            <div class="showcase-card tilt-card" id="heroShowcaseCard">
+              <div class="showcase-header">
+                <div class="avatar-wrap">
+                  <img
+                    src="https://avatars.githubusercontent.com/u/106687197?v=4"
+                    alt="Nguyễn Đức Mạnh"
+                    loading="eager"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="avatar-fallback" aria-hidden="true">MN</div>
+                </div>
+                <div class="showcase-identity">
+                  <h2 data-i18n="hero.name">Nguyễn Đức Mạnh</h2>
+                  <a href="https://github.com/manzilnguyen" target="_blank" rel="noopener noreferrer" class="showcase-handle">@manzilnguyen</a>
+                  <p class="showcase-loc" data-i18n="hero.location">Việt Nam · GMT+7</p>
+                </div>
               </div>
-              <div class="bench-id">
-                <h2 class="bench-name" data-i18n="hero.name">Nguyễn Đức Mạnh</h2>
-                <a href="https://github.com/manzilnguyen" target="_blank" rel="noopener noreferrer" class="bench-handle">@manzilnguyen</a>
-                <p class="bench-role-line" data-i18n="hero.benchRole">AI / CV · Software · Infosec · Game Dev</p>
+
+              <div class="showcase-tabs" id="showcaseTabs" role="tablist" aria-label="Lĩnh vực trọng tâm">
+                <!-- Rendered by JS -->
+              </div>
+
+              <div class="showcase-body">
+                <div class="showcase-preview" id="showcasePreview"></div>
+                <h3 class="showcase-title" id="showcaseTitle"></h3>
+                <p class="showcase-desc" id="showcaseDesc"></p>
+                <div class="tag-row" id="showcaseTags"></div>
+              </div>
+
+              <div class="showcase-stats" id="showcaseStats">
+                <!-- Rendered by JS -->
               </div>
             </div>
 
-            <div class="bench-tabs" id="benchTabs" role="tablist" aria-label="Core Focus Areas">
-              <!-- Rendered by JS -->
-            </div>
-
-            <div class="bench-stage">
-              <div class="bench-schematic" id="benchSchematic" aria-hidden="true"></div>
-              <h3 class="bench-stage-title" id="benchStageTitle"></h3>
-              <p class="bench-stage-desc" id="benchStageDesc"></p>
-              <div class="tag-row" id="benchStageTags"></div>
-            </div>
-
-            <div class="bench-metrics" id="benchMetrics">
-              <!-- Rendered by JS -->
+            <div class="float-chip float-chip-2" aria-hidden="true">
+              <span class="float-chip-dot" style="background:#059669"></span>
+              <span data-i18n="hero.float2">AI MaxEdu · Giáo dục thông minh</span>
             </div>
           </aside>
         </div>
       </div>
     </section>
 
+    <!-- Smooth Capabilities Marquee -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+
     <!-- ==================== ABOUT ==================== -->
     <section class="section" id="about">
       <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <span class="section-kicker"><span class="kicker-dot"></span><span data-i18n="about.kicker">Giới thiệu</span></span>
-            <h2 class="section-title" data-i18n="about.title">Không chỉ nghiên cứu, mà làm ra sản phẩm dùng được</h2>
-            <p class="section-desc" data-i18n="about.subtitle"></p>
-          </div>
+        <div class="section-header-center reveal">
+          <span class="section-badge" data-i18n="about.badge">Về mình</span>
+          <h2 class="section-title" data-i18n="about.title">Làm công nghệ theo hướng thực tế, dễ dùng và hiệu quả</h2>
+          <p class="section-desc" data-i18n="about.subtitle"></p>
         </div>
 
-        <div class="about-frame reveal">
-          <div class="about-narrative">
-            <div>
-              <p class="about-lead" data-i18n="about.lead"></p>
-              <p class="about-p" data-i18n="about.p1"></p>
-              <p class="about-p" data-i18n="about.p2"></p>
-            </div>
+        <div class="about-grid">
+          <div class="card about-main-card reveal">
+            <p class="about-lead" data-i18n="about.lead"></p>
+            <p class="about-p" data-i18n="about.p1"></p>
+            <p class="about-p" data-i18n="about.p2"></p>
             <div class="tag-row">
               <span class="tag">AI / Computer Vision</span>
-              <span class="tag">Software &amp; Web</span>
-              <span class="tag">Information Security</span>
-              <span class="tag">Game Development</span>
-              <span class="tag">SEO Automation</span>
+              <span class="tag">Phần mềm &amp; Web</span>
+              <span class="tag">An toàn thông tin</span>
+              <span class="tag">Phát triển Game</span>
+              <span class="tag">SEO Traffic Google</span>
             </div>
           </div>
 
-          <div class="about-pillars" id="aboutPillars">
+          <div class="pillar-list reveal" style="--delay: 100ms" id="aboutPillars">
             <!-- Rendered by JS -->
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== DOMAINS (12-COL BENTO) ==================== -->
-    <section class="section" id="domains">
+    <!-- ==================== DOMAINS ==================== -->
+    <section class="section section-soft" id="domains">
       <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <span class="section-kicker"><span class="kicker-dot"></span><span data-i18n="domains.kicker">Lĩnh vực</span></span>
-            <h2 class="section-title" data-i18n="domains.title">Các mảng công nghệ tôi đang làm</h2>
-            <p class="section-desc" data-i18n="domains.subtitle"></p>
-          </div>
+        <div class="section-header-center reveal">
+          <span class="section-badge" data-i18n="domains.badge">Lĩnh vực hoạt động</span>
+          <h2 class="section-title" data-i18n="domains.title">Chuyên môn &amp; mảng công nghệ phát triển</h2>
+          <p class="section-desc" data-i18n="domains.subtitle"></p>
         </div>
 
-        <div class="bento-grid reveal" id="domainsGrid">
+        <div class="domains-grid reveal" id="domainsGrid">
           <!-- Rendered by JS -->
         </div>
       </div>
@@ -222,24 +224,23 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="section-kicker"><span class="kicker-dot"></span><span data-i18n="projects.kicker">Dự án</span></span>
-            <h2 class="section-title" data-i18n="projects.title">Một số dự án tôi đã làm</h2>
+            <span class="section-badge" data-i18n="projects.badge">Dự án tiêu biểu</span>
+            <h2 class="section-title" data-i18n="projects.title">Các sản phẩm &amp; dự án đã triển khai</h2>
             <p class="section-desc" data-i18n="projects.subtitle"></p>
           </div>
-
-          <div class="filter-strip" id="projectFilters" role="tablist" aria-label="Project Filters">
+          <div class="filter-strip" id="projectFilters" role="tablist" aria-label="Lọc dự án">
             <!-- Rendered by JS -->
           </div>
         </div>
 
-        <div id="projectsContainer" class="reveal">
-          <!-- Flagship + Secondary grids rendered by JS -->
+        <div class="projects-grid reveal" id="projectsGrid">
+          <!-- Rendered by JS -->
         </div>
 
-        <div class="github-strip reveal">
+        <div class="card github-strip reveal">
           <div class="github-strip-left">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-            <span data-i18n="projects.githubMoreText">Xem thêm mã nguồn và các dự án thử nghiệm trên GitHub</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            <span data-i18n="projects.githubMoreText">Khám phá thêm mã nguồn và các dự án khác trên GitHub của mình</span>
           </div>
           <a href="https://github.com/manzilnguyen" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
             <span data-i18n="projects.githubMoreBtn">Mở GitHub @manzilnguyen</span>
@@ -249,13 +250,13 @@
       </div>
     </section>
 
-    <!-- ==================== EDITORIAL BLOG ==================== -->
-    <section class="section" id="blog">
+    <!-- ==================== BLOG ==================== -->
+    <section class="section section-soft" id="blog">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="section-kicker"><span class="kicker-dot"></span><span data-i18n="blog.kicker">Blog</span></span>
-            <h2 class="section-title" data-i18n="blog.title">Bài viết &amp; Chia sẻ</h2>
+            <span class="section-badge" data-i18n="blog.badge">Blog &amp; Chia sẻ</span>
+            <h2 class="section-title" data-i18n="blog.title">Góc chia sẻ kiến thức &amp; kinh nghiệm</h2>
             <p class="section-desc" data-i18n="blog.subtitle"></p>
           </div>
         </div>
@@ -263,9 +264,9 @@
         <div class="blog-toolbar reveal">
           <div class="search-wrap">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="search" id="blogSearch" placeholder="Tìm bài viết theo tiêu đề, chủ đề..." autocomplete="off" />
+            <input type="search" id="blogSearch" placeholder="Tìm bài viết theo tiêu đề, chủ đề, từ khóa..." autocomplete="off" />
           </div>
-          <div class="filter-strip" id="blogTags" role="tablist" aria-label="Blog Tags">
+          <div class="filter-strip" id="blogTags" role="tablist" aria-label="Thẻ bài viết">
             <!-- Rendered by JS -->
           </div>
         </div>
@@ -279,19 +280,17 @@
     <!-- ==================== CONTACT ==================== -->
     <section class="section" id="contact">
       <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <span class="section-kicker"><span class="kicker-dot"></span><span data-i18n="contact.kicker">Kết nối</span></span>
-            <h2 class="section-title" data-i18n="contact.title">Kết nối &amp; trao đổi công việc</h2>
-            <p class="section-desc" data-i18n="contact.subtitle"></p>
-          </div>
+        <div class="section-header-center reveal">
+          <span class="section-badge" data-i18n="contact.badge">Liên hệ hợp tác</span>
+          <h2 class="section-title" data-i18n="contact.title">Cùng trao đổi về dự án của bạn</h2>
+          <p class="section-desc" data-i18n="contact.subtitle"></p>
         </div>
 
         <div class="contact-grid reveal">
           <div class="contact-stack">
-            <div class="contact-item">
-              <div class="contact-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <div class="card contact-item">
+              <div class="contact-icon tone-blue">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
               </div>
               <div class="contact-info">
                 <span class="contact-lbl" data-i18n="contact.emailLabel">Email trực tiếp</span>
@@ -306,21 +305,21 @@
               </div>
             </div>
 
-            <a href="https://www.linkedin.com/in/%C4%91%E1%BB%A9c-m%E1%BA%A1nh-39bb3b20a/" target="_blank" rel="noopener noreferrer" class="contact-item contact-item-link">
-              <div class="contact-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+            <a href="https://www.linkedin.com/in/%C4%91%E1%BB%A9c-m%E1%BA%A1nh-39bb3b20a/" target="_blank" rel="noopener noreferrer" class="card contact-item contact-item-link">
+              <div class="contact-icon tone-violet">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
               </div>
               <div class="contact-info">
                 <span class="contact-lbl" data-i18n="contact.linkedinLabel">LinkedIn</span>
                 <span class="contact-val">Đức Mạnh</span>
-                <span class="contact-sub" data-i18n="contact.linkedinAction">Mở hồ sơ LinkedIn</span>
+                <span class="contact-sub" data-i18n="contact.linkedinAction">Xem hồ sơ LinkedIn</span>
               </div>
               <svg class="contact-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
             </a>
 
-            <a href="https://github.com/manzilnguyen" target="_blank" rel="noopener noreferrer" class="contact-item contact-item-link">
-              <div class="contact-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            <a href="https://github.com/manzilnguyen" target="_blank" rel="noopener noreferrer" class="card contact-item contact-item-link">
+              <div class="contact-icon tone-emerald">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
               </div>
               <div class="contact-info">
                 <span class="contact-lbl" data-i18n="contact.githubLabel">GitHub</span>
@@ -331,8 +330,8 @@
             </a>
           </div>
 
-          <form class="contact-form" id="contactForm">
-            <h3 class="form-title" data-i18n="contact.formTitle">Gửi lời nhắn nhanh</h3>
+          <form class="card contact-form" id="contactForm">
+            <h3 class="form-title" data-i18n="contact.formTitle">Gửi tin nhắn nhanh</h3>
             <p class="form-subtitle" data-i18n="contact.formSubtitle"></p>
 
             <div class="form-group">
@@ -341,18 +340,18 @@
             </div>
 
             <div class="form-group">
-              <label for="senderSubject" data-i18n="contact.fieldSubject">Chủ đề</label>
+              <label for="senderSubject" data-i18n="contact.fieldSubject">Chủ đề trao đổi</label>
               <input type="text" id="senderSubject" required />
             </div>
 
             <div class="form-group">
-              <label for="senderMessage" data-i18n="contact.fieldMessage">Nội dung</label>
+              <label for="senderMessage" data-i18n="contact.fieldMessage">Nội dung tin nhắn</label>
               <textarea id="senderMessage" rows="4" required></textarea>
             </div>
 
             <button type="submit" class="btn btn-primary btn-full">
-              <span data-i18n="contact.submitBtn">Mở Email &amp; Gửi tin nhắn</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              <span data-i18n="contact.submitBtn">Gửi tin nhắn qua Email</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
             </button>
           </form>
         </div>
@@ -364,12 +363,12 @@
     <div class="container footer-inner">
       <div>
         <div class="footer-brand">
-          <img src="assets/favicon.svg" alt="" width="20" height="20" />
-          <span>manzilnguyen.github.io</span>
+          <img src="assets/favicon.svg" alt="" width="24" height="24" />
+          <span>Nguyễn Đức Mạnh · manzilnguyen.github.io</span>
         </div>
         <p class="footer-meta" data-i18n="footer.rights"></p>
       </div>
-      <a href="#top" class="btn btn-ghost btn-sm" data-i18n="footer.backToTop">Lên đầu trang</a>
+      <a href="#top" class="btn btn-secondary btn-sm" data-i18n="footer.backToTop">Lên đầu trang</a>
     </div>
   </footer>
 
@@ -378,7 +377,7 @@
     <div class="modal-panel modal-project">
       <div class="modal-top">
         <span class="modal-eyebrow" id="projectModalTag"></span>
-        <button type="button" class="modal-close" id="closeProjectModal" aria-label="Close">
+        <button type="button" class="modal-close" id="closeProjectModal" aria-label="Đóng">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
@@ -419,7 +418,7 @@
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             <span data-i18n="blog.copyLink">Sao chép link</span>
           </button>
-          <button type="button" class="modal-close" id="closeBlogModal" aria-label="Close">
+          <button type="button" class="modal-close" id="closeBlogModal" aria-label="Đóng">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
@@ -440,7 +439,6 @@
 
   <script src="js/i18n.js"></script>
   <script src="js/markdown.js"></script>
-  <script src="js/canvas-bg.js"></script>
   <script src="js/blog.js"></script>
   <script src="js/main.js"></script>
 </body>
