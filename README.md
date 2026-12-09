@@ -39,4 +39,20 @@ Trang web giới thiệu cá nhân & Blog kỹ thuật song ngữ **Việt – A
 ## 3. Tùy chỉnh nội dung cá nhân & dự án
 
 - `js/i18n.js` — Toàn bộ nội dung giới thiệu, 4 lĩnh vực và 6 dự án (song ngữ VI / EN).
-- `css/styles.css` — Hệ màu Dark / Light Mode và bố cục đa thiết bị.
+- `js/maxllm-data.js` — Dữ liệu Prompt, LLM miễn phí và Local Models trên trang `maxllm.html`.
+- `css/styles.css` & `css/maxllm.css` — Hệ màu Sáng / Tối và bố cục đa thiết bị.
+
+---
+
+## 4. Gắn tên miền riêng & Chuẩn bị Google AdSense
+
+Website đã tạo sẵn `privacy.html`, `terms.html`, `robots.txt` và `sitemap.xml`. Khi muốn đăng ký Google AdSense:
+
+1. **Mua tên miền riêng** (ví dụ `manzil.dev` hoặc `manzilnguyen.com`).
+2. **Trỏ DNS tên miền về GitHub Pages:**
+   - Thêm 4 bản ghi `A` trỏ `@` về: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+   - Thêm 1 bản ghi `CNAME` cho `www` trỏ về `manzilnguyen.github.io`.
+3. Vào **GitHub Repo → Settings → Pages → Custom domain**, nhập tên miền của bạn và bật **Enforce HTTPS** (GitHub sẽ tự tạo file `CNAME`).
+4. Cập nhật lại URL tên miền mới trong `robots.txt` và `sitemap.xml`, gửi sitemap lên **Google Search Console**.
+5. Khi đã có ~15–30 bài blog gốc chất lượng, đăng ký **Google AdSense**, dán đoạn `<script>` xác minh vào `<head>` của các trang HTML và tạo file `ads.txt` tại thư mục gốc.
+

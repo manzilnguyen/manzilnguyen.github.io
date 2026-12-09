@@ -272,6 +272,8 @@ window.PORTFOLIO_DATA = {
       },
       footer: {
         rights: "© 2026 Nguyễn Đức Mạnh (@manzilnguyen) · AI, Phần mềm, An toàn thông tin & Game.",
+        privacy: "Chính sách bảo mật",
+        terms: "Điều khoản",
         backToTop: "Lên đầu trang"
       }
     },
@@ -532,6 +534,8 @@ window.PORTFOLIO_DATA = {
       },
       footer: {
         rights: "© 2026 Nguyen Duc Manh (@manzilnguyen) · AI, Software, Security & Game Dev.",
+        privacy: "Privacy Policy",
+        terms: "Terms",
         backToTop: "Back to top"
       }
     }
