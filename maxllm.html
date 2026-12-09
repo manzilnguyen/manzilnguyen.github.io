@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>MaxLLM — Thư viện Prompt, LLM miễn phí &amp; Model chạy trên máy | Nguyễn Đức Mạnh</title>
-  <meta name="description" content="MaxLLM Hub của Nguyễn Đức Mạnh (@manzilnguyen) — Bộ System Prompt chuyên môn, danh sách LLM &amp; API miễn phí và thư viện Model AI chạy trên máy cá nhân." />
+  <title>MaxLLM — 60 Prompt tiếng Anh chuẩn, 150+ LLM miễn phí &amp; 70+ Model/App Offline | Nguyễn Đức Mạnh</title>
+  <meta name="description" content="MaxLLM Hub của Nguyễn Đức Mạnh (@manzilnguyen): 60 System Prompt tiếng Anh chuẩn, 154 LLM miễn phí trên Cloud, 72 Model &amp; phần mềm chạy AI Offline và hướng dẫn kết nối Agent." />
   <meta name="author" content="Nguyễn Đức Mạnh (manzilnguyen)" />
   <meta name="theme-color" content="#f4f3ef" />
 
@@ -12,8 +12,41 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=20261209-2" />
-  <link rel="stylesheet" href="css/maxllm.css?v=20261209-2" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209-3" />
+  <link rel="stylesheet" href="css/maxllm.css?v=20261209-3" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Tại sao các System Prompt trong MaxLLM đều viết bằng tiếng Anh?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Các mô hình ngôn ngữ lớn (Claude, GPT, Gemini, DeepSeek, Llama, Qwen) hiểu cấu trúc chỉ dẫn tiếng Anh chính xác và tiết kiệm token hơn. Mọi prompt trong MaxLLM đều kèm chỉ thị trả lời theo ngôn ngữ người dùng nhập, nên khi bạn hỏi tiếng Việt AI vẫn trả lời tiếng Việt tự nhiên."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Máy tính RAM 8GB hoặc 16GB có chạy được AI offline không?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Có. Máy 8GB RAM chạy tốt các model 1B–4B như Gemma 3 4B, Qwen 3 4B, Phi-4 Mini, Qwen 2.5 Coder 3B qua Ollama hoặc LM Studio. Máy 16GB RAM chạy mượt các model 7B–14B như Qwen 2.5 Coder 7B, DeepSeek-R1 7B/14B, Gemma 3 12B và Qwen 2.5 VL 7B."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Làm sao dùng LLM miễn phí qua API mà không cần thẻ tín dụng?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Bạn có thể lấy API Key miễn phí không cần thẻ tín dụng tại Google AI Studio (Gemini), Groq Cloud, OpenRouter (:free models), GitHub Models, Cerebras, SambaNova và Cloudflare Workers AI."
+        }
+      }
+    ]
+  }
+  </script>
 
   <script>
     (function () {
@@ -78,62 +111,63 @@
 
           <div class="hub-counters">
             <div class="hub-counter-box">
-              <span class="hub-counter-num" id="countPrompts">12</span>
-              <span class="hub-counter-lbl" data-ui="statPrompts">Prompt chọn lọc</span>
+              <span class="hub-counter-num" id="countPrompts">60</span>
+              <span class="hub-counter-lbl" data-ui="statPrompts">Prompt tiếng Anh</span>
             </div>
             <div class="hub-counter-box">
-              <span class="hub-counter-num" id="countFree">10</span>
-              <span class="hub-counter-lbl" data-ui="statFree">LLM / API miễn phí</span>
+              <span class="hub-counter-num" id="countFree">154</span>
+              <span class="hub-counter-lbl" data-ui="statFree">LLM Cloud miễn phí</span>
             </div>
             <div class="hub-counter-box">
-              <span class="hub-counter-num" id="countLocal">10</span>
-              <span class="hub-counter-lbl" data-ui="statLocal">Model chạy trên máy</span>
+              <span class="hub-counter-num" id="countLocal">72</span>
+              <span class="hub-counter-lbl" data-ui="statLocal">Model / App Offline</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3-Section Switcher -->
+    <!-- 4-Section Switcher -->
     <div class="hub-tabs-wrap">
       <div class="hub-tabs" id="hubTabs" role="tablist" aria-label="MaxLLM Sections">
         <button type="button" class="hub-tab-btn active" data-tab="prompts" role="tab" aria-selected="true">
           <span data-ui="tabPrompts">Thư viện Prompt</span>
-          <span class="hub-tab-count" id="tabCountPrompts">12</span>
+          <span class="hub-tab-count" id="tabCountPrompts">60</span>
         </button>
         <button type="button" class="hub-tab-btn" data-tab="free" role="tab" aria-selected="false">
-          <span data-ui="tabFree">LLM &amp; API miễn phí</span>
-          <span class="hub-tab-count" id="tabCountFree">10</span>
+          <span data-ui="tabFree">LLM Cloud miễn phí</span>
+          <span class="hub-tab-count" id="tabCountFree">154</span>
         </button>
         <button type="button" class="hub-tab-btn" data-tab="local" role="tab" aria-selected="false">
-          <span data-ui="tabLocal">Model chạy trên máy</span>
-          <span class="hub-tab-count" id="tabCountLocal">10</span>
+          <span data-ui="tabLocal">Offline Models &amp; Apps</span>
+          <span class="hub-tab-count" id="tabCountLocal">72</span>
+        </button>
+        <button type="button" class="hub-tab-btn" data-tab="agents" role="tab" aria-selected="false">
+          <span data-ui="tabAgents">Agents &amp; FAQ</span>
         </button>
       </div>
     </div>
 
     <!-- Search & Dynamic Sub-Filters -->
-    <div class="hub-controls">
-      <div class="search-wrap">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="search" id="hubSearch" autocomplete="off" placeholder="Tìm kiếm..." />
+    <div id="controlsShell">
+      <div class="hub-controls">
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="hubSearch" autocomplete="off" placeholder="Tìm kiếm..." />
+        </div>
+        <div class="filter-strip" id="hubSubFilters" role="tablist"></div>
       </div>
-      <div class="filter-strip" id="hubSubFilters" role="tablist">
-        <!-- Rendered by JS -->
+
+      <div class="hub-status-row">
+        <span class="hub-result-count" id="hubResultCount"></span>
+        <div class="modality-pills" id="modalityPills" hidden></div>
       </div>
     </div>
 
     <!-- Active Panel Grid -->
     <section aria-live="polite">
-      <div class="hub-grid" id="hubGrid">
-        <!-- Rendered by JS -->
-      </div>
-
-      <!-- Local Setup Guide (visible only on Local Models tab) -->
-      <details class="local-guide" id="localGuide" hidden>
-        <summary data-ui="guideTitle">Hướng dẫn nhanh: Chạy LLM cục bộ miễn phí trên máy tính (Ollama / LM Studio)</summary>
-        <ol class="local-guide-steps" id="localGuideSteps"></ol>
-      </details>
+      <div class="hub-grid" id="hubGrid"></div>
+      <div class="agents-section" id="agentsPanel" hidden></div>
     </section>
   </main>
 
@@ -156,7 +190,7 @@
 
   <!-- Full Prompt Modal -->
   <div class="modal-overlay" id="promptModal" role="dialog" aria-modal="true" aria-labelledby="promptModalTitle" hidden>
-    <div class="modal-panel" style="max-width: 720px; padding: clamp(22px, 3.2vw, 34px);">
+    <div class="modal-panel" style="max-width: 740px; padding: clamp(22px, 3.2vw, 34px);">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
         <span class="hub-cat-pill" id="promptModalCat"></span>
         <button type="button" class="modal-close" id="closePromptModal" aria-label="Đóng">
@@ -185,7 +219,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/maxllm-data.js?v=20261209-2"></script>
-  <script src="js/maxllm.js?v=20261209-2"></script>
+  <script src="js/maxllm-prompts.js?v=20261209-3"></script>
+  <script src="js/maxllm-free.js?v=20261209-3"></script>
+  <script src="js/maxllm-local.js?v=20261209-3"></script>
+  <script src="js/maxllm.js?v=20261209-3"></script>
 </body>
 </html>
