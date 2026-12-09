@@ -8,7 +8,7 @@
 
 (function () {
   const DRAFTS_KEY = "manzil_blog_drafts_v1";
-  const BLOG_CACHE_VERSION = "20261209-7";
+  const BLOG_CACHE_VERSION = "20261209-8";
 
   function withCacheBust(url) {
     if (!url || /^https?:\/\//i.test(url)) return url;
@@ -17,6 +17,52 @@
   }
 
   const FALLBACK_POSTS = [
+    {
+      slug: "sshwatch-honeypot-realtime-vps-dashboard",
+      date: "2026-12-09",
+      readTime: 6,
+      category: { vi: "Bảo mật & VPS", en: "Security & VPS" },
+      tags: ["Security", "Honeypot", "SSH", "Linux"],
+      title: {
+        vi: "SSHWATCH: Gài \"mật ngọt\" Honeypot trên cổng 22 để ngồi xem bot tấn công VPS realtime",
+        en: "SSHWATCH: Turning Port 22 into an SSH Honeypot with a Real-Time VPS Attack Dashboard"
+      },
+      excerpt: {
+        vi: "Vừa bật VPS chưa kịp cài web đã có trăm con bot gõ cửa cổng 22? Tìm hiểu cách SSHWATCH biến cổng 22 thành bẫy cách ly kèm bản đồ tấn công trực tiếp và 4 nguyên tắc an toàn khi thử nghiệm.",
+        en: "Fresh VPS already getting hammered on port 22? See how SSHWATCH turns port 22 into an isolated decoy shell with a live attack map — plus 4 safety rules before you run a honeypot."
+      },
+      files: {
+        vi: "posts/sshwatch-honeypot-realtime-vps-dashboard-vi.md",
+        en: "posts/sshwatch-honeypot-realtime-vps-dashboard-en.md"
+      },
+      fallbackMd: {
+        vi: "## Gài bẫy Honeypot trên cổng 22\n\nDời SSH thật sang cổng riêng khóa bằng SSH Key, biến cổng 22 thành shell giả cách ly để quan sát bot quét mật khẩu realtime trên VPS lab.",
+        en: "## Turning Port 22 into an SSH Honeypot\n\nMove real SSH to a key-only custom port and turn port 22 into an isolated decoy shell to monitor brute-force bots in real time on a lab VPS."
+      }
+    },
+    {
+      slug: "cit-voice-studio-open-source-ai-dubbing",
+      date: "2026-12-09",
+      readTime: 6,
+      category: { vi: "AI Âm thanh & Mã nguồn mở", en: "Open-Source Audio AI" },
+      tags: ["AI", "Voice Cloning", "Open Source", "AI Ethics"],
+      title: {
+        vi: "CIT Voice Studio: \"Thuê\" dàn lồng tiếng AI & clone giọng chạy offline miễn phí ngay tại nhà",
+        en: "CIT Voice Studio: Open-Source Offline AI Voice Cloning & Video Dubbing on Your Own PC"
+      },
+      excerpt: {
+        vi: "Hết cảnh thu âm dính tiếng karaoke hàng xóm hay cạn credit giữa chừng: khám phá CIT Voice Studio với tiếng Việt 3 miền 48 kHz, lồng tiếng theo file .srt, Local API và bí kíp clone giọng mượt.",
+        en: "Skip cloud TTS quotas and noisy takes: explore CIT Voice Studio's 100% offline 48 kHz Vietnamese TTS, 3–15s voice cloning, .srt video dubbing, local API, and responsible-use tips."
+      },
+      files: {
+        vi: "posts/cit-voice-studio-open-source-ai-dubbing-vi.md",
+        en: "posts/cit-voice-studio-open-source-ai-dubbing-en.md"
+      },
+      fallbackMd: {
+        vi: "## Phòng thu lồng tiếng AI 100% offline\n\nCIT Voice Studio hỗ trợ VieNeu-TTS 48 kHz tiếng Việt 3 miền, clone giọng từ 3–15 giây âm thanh, lồng tiếng theo phụ đề `.srt` và Local API.",
+        en: "## 100% Offline AI Dubbing Studio\n\nCIT Voice Studio bundles 48 kHz Vietnamese VieNeu-TTS, 3–15s voice cloning, `.srt` video dubbing, and a local REST API."
+      }
+    },
     {
       slug: "claude-certification-study-practice",
       date: "2026-12-09",
