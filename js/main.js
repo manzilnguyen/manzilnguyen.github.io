@@ -198,10 +198,10 @@
                 <div class="tag-row">
                   ${p.stack.slice(0, 3).map((s) => `<span class="studio-tag">${s}</span>`).join("")}
                 </div>
-                <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="studio-gh-link" data-stop-modal="true">
-                  <span>${t.projects.viewGithub}</span>
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-                </a>
+                <span class="studio-gh-link">
+                  <span>${t.projects.viewDetails}</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
               </div>
             </div>
           </article>
@@ -227,12 +227,25 @@
     document.getElementById("projectModalTitle").textContent = project.title;
     document.getElementById("projectModalSubtitle").textContent = project.subtitle;
     document.getElementById("projectModalDetails").textContent = project.details;
+    const overviewEl = document.getElementById("projectModalOverview");
+    if (overviewEl) {
+      overviewEl.innerHTML = (project.overview || [])
+        .map(
+          (row) => `
+            <div class="modal-overview-item">
+              <span class="modal-overview-label">${row.label}</span>
+              <strong class="modal-overview-val">${row.value}</strong>
+            </div>
+          `
+        )
+        .join("");
+    }
     document.getElementById("projectModalHighlightsLabel").textContent = t.projects.modalHighlights;
     document.getElementById("projectModalHighlights").innerHTML = project.highlights.map((h) => `<li>${h}</li>`).join("");
     document.getElementById("projectModalStackLabel").textContent = t.projects.modalStack;
     document.getElementById("projectModalStack").innerHTML = project.stack.map((s) => `<span class="tag">${s}</span>`).join("");
-    document.getElementById("projectModalGithub").href = project.github;
-    document.getElementById("projectModalGithubLabel").textContent = t.projects.viewGithub;
+    const contactLabel = document.getElementById("projectModalContactLabel");
+    if (contactLabel) contactLabel.textContent = t.projects.modalContactBtn;
     document.getElementById("closeProjectModalBtn").textContent = t.projects.modalClose;
 
     modal.hidden = false;
@@ -420,6 +433,9 @@
     const projectModal = document.getElementById("projectModal");
     document.getElementById("closeProjectModal")?.addEventListener("click", closeProjectModal);
     document.getElementById("closeProjectModalBtn")?.addEventListener("click", closeProjectModal);
+    document.getElementById("projectModalContact")?.addEventListener("click", () => {
+      closeProjectModal();
+    });
     projectModal?.addEventListener("click", (e) => {
       if (e.target === projectModal) closeProjectModal();
     });

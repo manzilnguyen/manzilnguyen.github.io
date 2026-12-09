@@ -1778,6 +1778,44 @@ select {
   color: var(--accent);
 }
 
+.modal-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.modal-overview-item {
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modal-overview-label {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.modal-overview-val {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .modal-overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .modal-footer {
   display: flex;
   align-items: center;
