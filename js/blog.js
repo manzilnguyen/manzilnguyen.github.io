@@ -8,7 +8,7 @@
 
 (function () {
   const DRAFTS_KEY = "manzil_blog_drafts_v1";
-  const BLOG_CACHE_VERSION = "20261209-4";
+  const BLOG_CACHE_VERSION = "20261209-7";
 
   function withCacheBust(url) {
     if (!url || /^https?:\/\//i.test(url)) return url;
@@ -17,6 +17,29 @@
   }
 
   const FALLBACK_POSTS = [
+    {
+      slug: "claude-certification-study-practice",
+      date: "2026-12-09",
+      readTime: 7,
+      category: { vi: "Chứng chỉ AI & Claude", en: "AI Certification & Claude" },
+      tags: ["Claude", "LLM", "MCP", "AI Safety"],
+      title: {
+        vi: "Hướng dẫn học, ôn luyện và thi thử chứng chỉ Claude miễn phí (Kèm đề kiểm tra mẫu)",
+        en: "How to Study & Practice for Free Claude Certifications (With Mini Mock Test)"
+      },
+      excerpt: {
+        vi: "Phân biệt khóa cấp chứng nhận miễn phí trên Anthropic Academy (academy.claude.com) với kỳ thi có giám sát, lộ trình ôn 4 tuần và 6 câu hỏi thi thử kèm giải thích chi tiết.",
+        en: "Distinguish free Anthropic Academy certificates from proctored exams, follow a 4-week hands-on roadmap, and test yourself with a 6-question scenario mock quiz."
+      },
+      files: {
+        vi: "posts/claude-certification-study-practice-vi.md",
+        en: "posts/claude-certification-study-practice-en.md"
+      },
+      fallbackMd: {
+        vi: "## Học & thi thử chứng chỉ Claude miễn phí\n\nHọc miễn phí trên **Anthropic Academy** (`academy.claude.com`), thực hành Prompt cấu trúc XML, Tool Use, Prompt Caching, MCP và tự kiểm tra bằng bộ đề thi thử tình huống.",
+        en: "## Free Claude Certification Study & Practice\n\nStudy free courses on **Anthropic Academy** (`academy.claude.com`), practice XML prompting, Tool Use, Prompt Caching, MCP, and drill scenario mock questions."
+      }
+    },
     {
       slug: "llm-transformer-attention-architecture",
       date: "2026-12-08",

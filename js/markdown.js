@@ -134,6 +134,30 @@
         continue;
       }
 
+      // GFM Pipe Table
+      const isTableRow = (l) => /^\s*\|.+\|\s*$/.test(l);
+      const isTableSep = (l) => /^\s*\|(?:\s*:?-{3,}:?\s*\|)+\s*$/.test(l);
+      if (isTableRow(line) && i + 1 < lines.length && isTableSep(lines[i + 1])) {
+        const parseCells = (row) =>
+          row
+            .trim()
+            .replace(/^\|/, "")
+            .replace(/\|$/, "")
+            .split("|")
+            .map((c) => renderInline(c.trim(), options));
+        const headers = parseCells(line);
+        i += 2;
+        const bodyRows = [];
+        while (i < lines.length && isTableRow(lines[i])) {
+          bodyRows.push(parseCells(lines[i]));
+          i++;
+        }
+        const thead = `<thead><tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead>`;
+        const tbody = `<tbody>${bodyRows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>`;
+        html.push(`<div class="md-table-wrap"><table>${thead}${tbody}</table></div>`);
+        continue;
+      }
+
       // Blockquote
       if (/^>\s?/.test(line)) {
         const quoteLines = [];
@@ -178,7 +202,8 @@
         !/^\s*[-*+]\s+/.test(lines[i]) &&
         !/^\s*\d+\.\s+/.test(lines[i]) &&
         !/^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/.test(lines[i]) &&
-        !/^!\[([^\]]*)\]\(([^)\s]+)\)$/.test(lines[i].trim())
+        !/^!\[([^\]]*)\]\(([^)\s]+)\)$/.test(lines[i].trim()) &&
+        !(isTableRow(lines[i]) && i + 1 < lines.length && isTableSep(lines[i + 1]))
       ) {
         paraLines.push(lines[i].trim());
         i++;
