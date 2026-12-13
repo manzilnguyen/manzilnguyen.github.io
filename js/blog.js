@@ -8,7 +8,7 @@
 
 (function () {
   const DRAFTS_KEY = "manzil_blog_drafts_v1";
-  const BLOG_CACHE_VERSION = "20261209-8";
+  const BLOG_CACHE_VERSION = "20261213-1";
 
   function withCacheBust(url) {
     if (!url || /^https?:\/\//i.test(url)) return url;
@@ -17,6 +17,29 @@
   }
 
   const FALLBACK_POSTS = [
+    {
+      slug: "free-gpt6-astra-sol-api-opencode-qoder",
+      date: "2026-12-13",
+      readTime: 5,
+      category: { vi: "API AI Miễn phí", en: "Free AI APIs" },
+      tags: ["LLM", "API", "OpenCode", "Qoder"],
+      title: {
+        vi: "Nhận 200$ Credit API miễn phí trải nghiệm gpt-6-astra & gpt-6.1-sol cho OpenCode, Qoder",
+        en: "Get $200 Free Starter API Credit for gpt-6-astra & gpt-6.1-sol in OpenCode and Qoder"
+      },
+      excerpt: {
+        vi: "Hướng dẫn nhận gói credit khởi đầu 200$ bằng tài khoản GitHub để dùng thử gpt-6-astra và gpt-6.1-sol trực tiếp trong OpenCode, Qoder, Cline và Python SDK kèm lưu ý bảo mật.",
+        en: "Step-by-step guide to claiming $200 starter credit with a GitHub account to test gpt-6-astra and gpt-6.1-sol in OpenCode, Qoder, Cline, and Python SDK."
+      },
+      files: {
+        vi: "posts/free-gpt6-astra-sol-api-opencode-qoder-vi.md",
+        en: "posts/free-gpt6-astra-sol-api-opencode-qoder-en.md"
+      },
+      fallbackMd: {
+        vi: "## Nhận 200$ credit trải nghiệm gpt-6-astra & gpt-6.1-sol\n\nĐăng nhập bằng tài khoản GitHub qua link hướng dẫn để lấy API Key chuẩn OpenAI-compatible và cắm trực tiếp vào OpenCode, Qoder hoặc Cline.",
+        en: "## Claim $200 Starter Credit for gpt-6-astra & gpt-6.1-sol\n\nSign in with GitHub to grab an OpenAI-compatible API key and wire it directly into OpenCode, Qoder, or Cline."
+      }
+    },
     {
       slug: "sshwatch-honeypot-realtime-vps-dashboard",
       date: "2026-12-09",
