@@ -22,7 +22,7 @@ Hai mã model này hiện đang được cộng đồng lập trình săn đón 
 Điều kiện cực kỳ đơn giản: **bạn chỉ cần một tài khoản GitHub** là có thể đăng nhập và kích hoạt hạn mức trải nghiệm (không cần thẻ thanh toán).
 
 1. **Bước 1 — Truy cập cổng cấp API:**
-   Mở đường dẫn tại đây: **[Truy cập trang nhận API miễn phí (Link rút gọn ủng hộ blog)](https://shrtslug.biz/9bpkV)**
+   Mở đường dẫn tại đây: **[Truy cập trang nhận API miễn phí (Link rút gọn ủng hộ blog)](https://link4m.net/NWI6RaR)**
    *(Cảm ơn bạn đã vượt qua link rút gọn — đây là nguồn nhỏ giúp mình duy trì tên miền và chia sẻ thêm nhiều tài nguyên AI miễn phí trên web!)*
 2. **Bước 2 — Đăng nhập bằng tài khoản GitHub:**
    Bấm **Sign in with GitHub** để tạo tài khoản và nhận gói credit khởi đầu (200$ theo chương trình hiện hành của nền tảng).

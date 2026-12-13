@@ -8,7 +8,7 @@
 
 (function () {
   const DRAFTS_KEY = "manzil_blog_drafts_v1";
-  const BLOG_CACHE_VERSION = "20261213-1";
+  const BLOG_CACHE_VERSION = "20261213-2";
 
   function withCacheBust(url) {
     if (!url || /^https?:\/\//i.test(url)) return url;

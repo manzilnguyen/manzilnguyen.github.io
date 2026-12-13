@@ -22,7 +22,7 @@ Both endpoints are well-suited for multi-file coding workflows, each shining in 
 No credit card is required — you only need a standard **GitHub account** to get started:
 
 1. **Step 1 — Open the API portal:**
-   Visit here: **[Open the Free API Portal (Shortened Link Supporting This Blog)](https://shrtslug.biz/9bpkV)**
+   Visit here: **[Open the Free API Portal (Shortened Link Supporting This Blog)](https://link4m.net/NWI6RaR)**
    *(Thanks for clicking through the shortlink — it helps cover hosting costs and keeps free tools & guides coming!)*
 2. **Step 2 — Sign in with GitHub:**
    Click **Sign in with GitHub** to initialize your account and receive the starter balance (up to $200 under the current promotional offer).
