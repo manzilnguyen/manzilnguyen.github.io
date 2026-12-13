@@ -1,5 +1,28 @@
 [
   {
+    "slug": "nemesiis-cve-2026-142748-sorry-ransomware",
+    "date": "2026-12-13",
+    "readTime": 7,
+    "cover": "posts/images/nemesiis-cve-2026-142748-sorry-ransomware/cover.jpg",
+    "category": {
+      "vi": "Cảnh báo Bảo mật",
+      "en": "Security Advisory"
+    },
+    "tags": ["Security", "Ransomware", "CVE", "Microsoft IIS"],
+    "title": {
+      "vi": "NemesIIS (CVE-2026-142748): Huntress ghi nhận 3.395 máy chủ bị ảnh hưởng, Unit 42 xác nhận ransomware .SORRY trên Exchange",
+      "en": "NemesIIS (CVE-2026-142748): 3,395 Servers Hit per Huntress as Unit 42 Confirms .SORRY Ransomware on Exchange"
+    },
+    "excerpt": {
+      "vi": "Phân tích lỗ hổng Pre-auth RCE CVSS 9.8 trên IIS/.NET Framework, chuỗi leo thang từ webshell, trộm machineKey tới mã độc .SORRY trên Exchange và quy trình ứng phó 4 bước cho quản trị viên.",
+      "en": "Analyzing the CVSS 9.8 pre-auth RCE in IIS/.NET Framework, the escalation from webshells and stolen machineKeys to .SORRY ransomware on Exchange, and a 4-step defense playbook."
+    },
+    "files": {
+      "vi": "posts/nemesiis-cve-2026-142748-sorry-ransomware-vi.md",
+      "en": "posts/nemesiis-cve-2026-142748-sorry-ransomware-en.md"
+    }
+  },
+  {
     "slug": "free-gpt6-astra-sol-api-opencode-qoder",
     "date": "2026-12-13",
     "readTime": 5,

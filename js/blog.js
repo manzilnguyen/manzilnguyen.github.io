@@ -8,7 +8,7 @@
 
 (function () {
   const DRAFTS_KEY = "manzil_blog_drafts_v1";
-  const BLOG_CACHE_VERSION = "20261213-2";
+  const BLOG_CACHE_VERSION = "20261213-3";
 
   function withCacheBust(url) {
     if (!url || /^https?:\/\//i.test(url)) return url;
@@ -17,6 +17,30 @@
   }
 
   const FALLBACK_POSTS = [
+    {
+      slug: "nemesiis-cve-2026-142748-sorry-ransomware",
+      date: "2026-12-13",
+      readTime: 7,
+      cover: "posts/images/nemesiis-cve-2026-142748-sorry-ransomware/cover.jpg",
+      category: { vi: "Cảnh báo Bảo mật", en: "Security Advisory" },
+      tags: ["Security", "Ransomware", "CVE", "Microsoft IIS"],
+      title: {
+        vi: "NemesIIS (CVE-2026-142748): Huntress ghi nhận 3.395 máy chủ bị ảnh hưởng, Unit 42 xác nhận ransomware .SORRY trên Exchange",
+        en: "NemesIIS (CVE-2026-142748): 3,395 Servers Hit per Huntress as Unit 42 Confirms .SORRY Ransomware on Exchange"
+      },
+      excerpt: {
+        vi: "Phân tích lỗ hổng Pre-auth RCE CVSS 9.8 trên IIS/.NET Framework, chuỗi leo thang từ webshell, trộm machineKey tới mã độc .SORRY trên Exchange và quy trình ứng phó 4 bước cho quản trị viên.",
+        en: "Analyzing the CVSS 9.8 pre-auth RCE in IIS/.NET Framework, the escalation from webshells and stolen machineKeys to .SORRY ransomware on Exchange, and a 4-step defense playbook."
+      },
+      files: {
+        vi: "posts/nemesiis-cve-2026-142748-sorry-ransomware-vi.md",
+        en: "posts/nemesiis-cve-2026-142748-sorry-ransomware-en.md"
+      },
+      fallbackMd: {
+        vi: "## Cảnh báo NemesIIS (CVE-2026-142748)\n\nLỗ hổng CVSS 9.8 trên ASP.NET / .NET Framework (IIS) đã bị khai thác diện rộng trên 3.395 máy chủ và leo thang thành ransomware `.SORRY` trên Microsoft Exchange. Cần vá khẩn cấp bản cập nhật 08/12/2026, rà soát webshell và xoay vòng `machineKey`.",
+        en: "## NemesIIS Advisory (CVE-2026-142748)\n\nThe CVSS 9.8 pre-auth RCE in classic ASP.NET/.NET Framework on IIS has impacted 3,395 servers and escalated to `.SORRY` ransomware on Exchange. Patch immediately, hunt for webshells, and rotate `machineKey`."
+      }
+    },
     {
       slug: "free-gpt6-astra-sol-api-opencode-qoder",
       date: "2026-12-13",
