@@ -8,7 +8,7 @@
 
 (function () {
   const DRAFTS_KEY = "manzil_blog_drafts_v1";
-  const BLOG_CACHE_VERSION = "20261213-3";
+  const BLOG_CACHE_VERSION = "20261218-1";
 
   function withCacheBust(url) {
     if (!url || /^https?:\/\//i.test(url)) return url;
@@ -17,6 +17,30 @@
   }
 
   const FALLBACK_POSTS = [
+    {
+      slug: "artex-manual-ai-pentest",
+      date: "2026-12-18",
+      readTime: 7,
+      cover: "posts/images/artex-manual-ai-pentest/cover.svg",
+      category: { vi: "AI & Red/Blue Team", en: "AI & Red/Blue Team" },
+      tags: ["Security", "AI Agent", "Red Team", "Blue Team"],
+      title: {
+        vi: "ARTEX Manual: Giải mã kiến trúc Multi-Agent AI tự động Pentest cho Red Team & bài học phòng thủ (Kèm Ebook)",
+        en: "ARTEX Manual: Inside Multi-Agent Autonomous AI Pentesting for Red & Blue Teams (With Ebook)"
+      },
+      excerpt: {
+        vi: "Bóc tách ebook ARTEX Manual (77 trang, v2.2): vòng lặp Goals → Planner → Workers → Reporter, bộ nhớ Dual Knowledge Graph, cảnh báo fork giả mạo, chi phí token và link tài liệu Google Drive.",
+        en: "Deep dive into the 77-page ARTEX Manual (v2.2): the Goals → Planner → Workers → Reporter loop, Dual Knowledge Graph memory, trojanized-fork warnings, token costs, and study folder link."
+      },
+      files: {
+        vi: "posts/artex-manual-ai-pentest-vi.md",
+        en: "posts/artex-manual-ai-pentest-en.md"
+      },
+      fallbackMd: {
+        vi: "## ARTEX Manual — Kiến trúc Multi-Agent AI trong kiểm thử bảo mật\n\nPhân tích vòng lặp Goals → Planner → Workers → Reporter, Dual Knowledge Graph và các nguyên tắc chạy lab an toàn được cấp phép.",
+        en: "## ARTEX Manual — Multi-Agent AI in Security Testing\n\nExploring the Goals → Planner → Workers → Reporter loop, Dual Knowledge Graph, and strict authorized-lab safety practices."
+      }
+    },
     {
       slug: "nemesiis-cve-2026-142748-sorry-ransomware",
       date: "2026-12-13",
