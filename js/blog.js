@@ -8,7 +8,7 @@
 
 (function () {
   const DRAFTS_KEY = "manzil_blog_drafts_v1";
-  const BLOG_CACHE_VERSION = "20261218-1";
+  const BLOG_CACHE_VERSION = "20261218-2";
 
   function withCacheBust(url) {
     if (!url || /^https?:\/\//i.test(url)) return url;
@@ -17,6 +17,30 @@
   }
 
   const FALLBACK_POSTS = [
+    {
+      slug: "maxllm-hub-ai-toolkit",
+      date: "2026-12-18",
+      readTime: 5,
+      cover: "posts/images/maxllm-hub-guide/cover.svg",
+      category: { vi: "Sản phẩm & Công cụ AI", en: "AI Tools & Product" },
+      tags: ["MaxLLM", "LLM", "Prompt", "Local AI"],
+      title: {
+        vi: "Giới thiệu MaxLLM Hub: Kho 301 tài nguyên AI chọn lọc — 60 Prompt chuẩn, 169 LLM miễn phí & 72 Model Offline",
+        en: "Introducing MaxLLM Hub: 301 Curated AI Resources — 60 English Prompts, 169 Free Cloud LLMs & 72 Local Models"
+      },
+      excerpt: {
+        vi: "Khám phá MaxLLM Hub ngay trên manzilnguyen.github.io: thư viện 60 System Prompt cấu trúc XML, 169 model Cloud miễn phí, 72 công cụ/model chạy Offline theo RAM và bộ hướng dẫn A–Z.",
+        en: "Explore MaxLLM Hub on manzilnguyen.github.io: 60 XML-structured English System Prompts, 169 free cloud models, 72 RAM-sorted offline tools/models, and an A–Z coding agent guide."
+      },
+      files: {
+        vi: "posts/maxllm-hub-ai-toolkit-vi.md",
+        en: "posts/maxllm-hub-ai-toolkit-en.md"
+      },
+      fallbackMd: {
+        vi: "## Giới thiệu MaxLLM Hub\n\nKho 301 tài nguyên AI miễn phí trên `manzilnguyen.github.io/maxllm.html`: 60 System Prompt tiếng Anh chuẩn, 169 LLM Cloud miễn phí, 72 Model & App Offline kèm hướng dẫn từ A–Z.",
+        en: "## Introducing MaxLLM Hub\n\n301 curated AI resources on `manzilnguyen.github.io/maxllm.html`: 60 English System Prompts, 169 Free Cloud LLMs, 72 Offline Models & Apps, plus a full A–Z guide."
+      }
+    },
     {
       slug: "artex-manual-ai-pentest",
       date: "2026-12-18",
